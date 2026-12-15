@@ -1,10 +1,10 @@
 {
  "meta": {
-  "when": "2026-12-15 12:06",
+  "when": "2026-12-15 12:21",
   "model": "llama3",
   "no_cache": false,
   "indexing": {
-   "text_index_s": 10.9,
+   "text_index_s": 13.2,
    "passages": 827
   },
   "graph_indexing": {
@@ -22,7 +22,7 @@
     "n": 19,
     "accuracy": 0.763,
     "num_recall": 0.674,
-    "latency_s": 9.09,
+    "latency_s": 8.8,
     "prompt_tokens": 2733,
     "completion_tokens": 115,
     "cost_usd": 0.0
@@ -31,16 +31,16 @@
     "n": 13,
     "accuracy": 0.692,
     "num_recall": 0.583,
-    "latency_s": 10.13,
+    "latency_s": 9.6,
     "prompt_tokens": 2768,
-    "completion_tokens": 129,
+    "completion_tokens": 130,
     "cost_usd": 0.0
    },
    "test/relative-time query": {
     "n": 4,
     "accuracy": 0.875,
     "num_recall": 0.75,
-    "latency_s": 7.22,
+    "latency_s": 7.49,
     "prompt_tokens": 2712,
     "completion_tokens": 88,
     "cost_usd": 0.0
@@ -49,7 +49,7 @@
     "n": 2,
     "accuracy": 1.0,
     "num_recall": 1.0,
-    "latency_s": 6.07,
+    "latency_s": 6.23,
     "prompt_tokens": 2544,
     "completion_tokens": 76,
     "cost_usd": 0.0
@@ -58,7 +58,7 @@
     "n": 10,
     "accuracy": 0.55,
     "num_recall": 0.75,
-    "latency_s": 8.56,
+    "latency_s": 8.9,
     "prompt_tokens": 2526,
     "completion_tokens": 125,
     "cost_usd": 0.0
@@ -67,7 +67,7 @@
     "n": 4,
     "accuracy": 0.5,
     "num_recall": 0.667,
-    "latency_s": 9.84,
+    "latency_s": 10.37,
     "prompt_tokens": 2710,
     "completion_tokens": 144,
     "cost_usd": 0.0
@@ -76,7 +76,7 @@
     "n": 1,
     "accuracy": 0.0,
     "num_recall": 0.667,
-    "latency_s": 10.24,
+    "latency_s": 10.77,
     "prompt_tokens": 2442,
     "completion_tokens": 160,
     "cost_usd": 0.0
@@ -85,7 +85,7 @@
     "n": 5,
     "accuracy": 0.7,
     "num_recall": 0.817,
-    "latency_s": 7.19,
+    "latency_s": 7.36,
     "prompt_tokens": 2397,
     "completion_tokens": 103,
     "cost_usd": 0.0
@@ -96,7 +96,7 @@
     "n": 19,
     "accuracy": 0.789,
     "num_recall": 0.845,
-    "latency_s": 9.21,
+    "latency_s": 9.43,
     "prompt_tokens": 2778,
     "completion_tokens": 123,
     "cost_usd": 0.0
@@ -105,7 +105,7 @@
     "n": 13,
     "accuracy": 0.692,
     "num_recall": 0.85,
-    "latency_s": 9.29,
+    "latency_s": 9.74,
     "prompt_tokens": 2814,
     "completion_tokens": 129,
     "cost_usd": 0.0
@@ -114,7 +114,7 @@
     "n": 4,
     "accuracy": 1.0,
     "num_recall": 1.0,
-    "latency_s": 10.14,
+    "latency_s": 9.61,
     "prompt_tokens": 2741,
     "completion_tokens": 122,
     "cost_usd": 0.0
@@ -123,7 +123,7 @@
     "n": 2,
     "accuracy": 1.0,
     "num_recall": 0.75,
-    "latency_s": 6.86,
+    "latency_s": 7.06,
     "prompt_tokens": 2616,
     "completion_tokens": 89,
     "cost_usd": 0.0
@@ -132,7 +132,7 @@
     "n": 10,
     "accuracy": 0.8,
     "num_recall": 0.667,
-    "latency_s": 7.44,
+    "latency_s": 7.82,
     "prompt_tokens": 2574,
     "completion_tokens": 102,
     "cost_usd": 0.0
@@ -141,7 +141,7 @@
     "n": 4,
     "accuracy": 0.75,
     "num_recall": 0.556,
-    "latency_s": 8.06,
+    "latency_s": 8.56,
     "prompt_tokens": 2809,
     "completion_tokens": 110,
     "cost_usd": 0.0
@@ -150,7 +150,7 @@
     "n": 1,
     "accuracy": 1.0,
     "num_recall": 0.667,
-    "latency_s": 7.81,
+    "latency_s": 8.13,
     "prompt_tokens": 2473,
     "completion_tokens": 104,
     "cost_usd": 0.0
@@ -159,7 +159,7 @@
     "n": 5,
     "accuracy": 0.8,
     "num_recall": 0.733,
-    "latency_s": 6.88,
+    "latency_s": 7.17,
     "prompt_tokens": 2406,
     "completion_tokens": 96,
     "cost_usd": 0.0
@@ -170,7 +170,7 @@
     "n": 19,
     "accuracy": 0.921,
     "num_recall": 0.864,
-    "latency_s": 7.15,
+    "latency_s": 7.56,
     "prompt_tokens": 1851,
     "completion_tokens": 124,
     "cost_usd": 0.0
@@ -179,7 +179,7 @@
     "n": 13,
     "accuracy": 0.885,
     "num_recall": 0.875,
-    "latency_s": 8.12,
+    "latency_s": 8.6,
     "prompt_tokens": 1825,
     "completion_tokens": 146,
     "cost_usd": 0.0
@@ -188,7 +188,7 @@
     "n": 4,
     "accuracy": 1.0,
     "num_recall": 1.0,
-    "latency_s": 4.82,
+    "latency_s": 5.04,
     "prompt_tokens": 1799,
     "completion_tokens": 73,
     "cost_usd": 0.0
@@ -197,25 +197,25 @@
     "n": 2,
     "accuracy": 1.0,
     "num_recall": 0.75,
-    "latency_s": 5.47,
+    "latency_s": 5.81,
     "prompt_tokens": 2125,
     "completion_tokens": 82,
     "cost_usd": 0.0
    },
    "tune/all": {
     "n": 10,
-    "accuracy": 0.75,
-    "num_recall": 0.676,
-    "latency_s": 8.24,
+    "accuracy": 0.8,
+    "num_recall": 0.713,
+    "latency_s": 7.46,
     "prompt_tokens": 1866,
-    "completion_tokens": 120,
+    "completion_tokens": 121,
     "cost_usd": 0.0
    },
    "tune/multi-time query": {
     "n": 4,
     "accuracy": 1.0,
     "num_recall": 0.667,
-    "latency_s": 8.96,
+    "latency_s": 9.53,
     "prompt_tokens": 2336,
     "completion_tokens": 154,
     "cost_usd": 0.0
@@ -224,18 +224,18 @@
     "n": 1,
     "accuracy": 0.5,
     "num_recall": 0.667,
-    "latency_s": 8.72,
+    "latency_s": 9.22,
     "prompt_tokens": 1710,
     "completion_tokens": 158,
     "cost_usd": 0.0
    },
    "tune/single-time query|multi-keywords": {
     "n": 5,
-    "accuracy": 0.6,
-    "num_recall": 0.683,
-    "latency_s": 7.57,
+    "accuracy": 0.7,
+    "num_recall": 0.75,
+    "latency_s": 5.45,
     "prompt_tokens": 1520,
-    "completion_tokens": 86,
+    "completion_tokens": 87,
     "cost_usd": 0.0
    }
   }
@@ -249,10 +249,10 @@
    "question_type": "multi-time query",
    "systems": {
     "baseline": {
-     "answer": "Based on the passages provided, I found the following information:\n\n[4] (Autodesk Inc, 2022-q3) Total deferred revenue grew 14% to $3.3 billion.\n\n[8] (Autodesk Inc, 2023-q1) Total deferred revenue grew 12% to $3.7 billion.\n\n[10] (Autodesk Inc, 2023-q2) Total deferred revenue grew 12% to $3.7 billion.\n\nSince the highest growth rate mentioned is 14%, which was in 2022-Q3, I would conclude that the quarter with the highest deferred revenue growth for Autodesk Inc from 2022-Q3 to 2023-Q3 is:\n\n2022-Q3: 14%\n\nNote that there is no passage mentioning a higher growth rate in any of the subsequent quarters.",
+     "answer": "Based on the passages provided, I found the following information:\n\n[4] (Autodesk Inc, 2022-q3) Total deferred revenue grew 14% to $3.3 billion.\n\n[8] (Autodesk Inc, 2023-q1) Total deferred revenue grew 12% to $3.7 billion.\n\n[10] (Autodesk Inc, 2023-q2) Total deferred revenue grew 12% to $3.7 billion.\n\nSince the highest growth rate mentioned is 14%, which occurred in 2022-Q3, I would conclude that the quarter with the highest deferred revenue growth for Autodesk Inc from 2022-Q3 to 2023-Q3 is:\n\n2022-Q3: 14%\n\nNote that there is no passage mentioning a higher growth rate than 14% for any of the subsequent quarters.",
      "judge": 1.0,
      "num_recall": null,
-     "latency_s": 22.33,
+     "latency_s": 11.66,
      "trace": {
       "filters": {
        "companies": [
@@ -347,7 +347,7 @@
      "answer": "Based on the passages provided, the answer is:\n\n[1] (Autodesk Inc, 2022-q3) Total deferred revenue grew 14% to $3.3 billion.\n\nNo subsequent quarter saw higher deferred revenue growth.",
      "judge": 1.0,
      "num_recall": null,
-     "latency_s": 5.85,
+     "latency_s": 6.01,
      "trace": {
       "filters": {
        "companies": [
@@ -462,7 +462,7 @@
      "answer": "Based on the passages, the answer is:\n\n[1] (Autodesk Inc, 2022-q3) Total deferred revenue grew 14% to $3.3 billion.\n\nHowever, since we are looking for the highest growth from 2022-Q3 to 2023-Q3, let's compare the growth rates:\n\n* [2] (Autodesk Inc, 2022-q4) Total deferred revenue grew 13%.\n* [3] (Autodesk Inc, 2023-q1) Total deferred revenue grew 12%.\n* [4] (Autodesk Inc, 2023-q2) Total deferred revenue grew 12%.\n* [5] (Autodesk Inc, 2023-q3) Total deferred revenue grew 13%.\n\nThe highest growth rate is 14% in [1] (Autodesk Inc, 2022-q3), but since we are looking for the highest growth from 2022-Q3 to 2023-Q3, the answer is actually:\n\nNone of the quarters saw a higher deferred revenue growth than the others. The growth rates were consistent across the quarters, ranging from 12% to 13%.",
      "judge": 1.0,
      "num_recall": null,
-     "latency_s": 11.84,
+     "latency_s": 12.68,
      "trace": {
       "filters": {
        "companies": [
@@ -535,7 +535,7 @@
      "answer": "Based on the provided passages:\n\n* Net revenue retention rate: Within the range of 110% to 120%.\n* Billings growth: 55% to more than $1 billion.\n* Total share repurchase amount: $124 million (856,000 shares at an average price of $144.49 per share) in Q3 2020, and $264 million (1.7 million shares at an average price of $156.16 per share) year-to-date.\n* Focus areas for infrastructure investment: Not explicitly mentioned in the provided passages. However, it can be inferred that Autodesk Inc. is investing in its foundation to achieve company carbon neutrality in 2020 and intends to ramp up financial commitment to this work by investing approximately 1% of operating profits in the Autodesk Foundation over the next few years.",
      "judge": 1.0,
      "num_recall": 1.0,
-     "latency_s": 10.42,
+     "latency_s": 9.98,
      "trace": {
       "filters": {
        "companies": [
@@ -626,7 +626,7 @@
      "answer": "Based on the provided passages:\n\n* Net revenue retention rate: Within the range of 110% to 120% (Passage [1])\n* Billings growth: 55% (Passage [2])\n* Total share repurchase amount: $124 million (Passage [4]) and $264 million year-to-date (Passage [4])\n\nThere is no mention of focus areas for infrastructure investment in the provided passages.",
      "judge": 0.5,
      "num_recall": 0.6666666666666666,
-     "latency_s": 6.7,
+     "latency_s": 6.65,
      "trace": {
       "filters": {
        "companies": [
@@ -736,10 +736,10 @@
      ]
     },
     "graph_only": {
-     "answer": "Based on the provided passages:\n\n* Net revenue retention rate: Within the range of 110% to 120% (Passage [1])\n* Billings growth: 55% (Passage [2])\n* Total share repurchase amount: $124 million (Passage [4]) and $264 million year-to-date (Passage [4])\n* Focus areas for infrastructure investment: Not mentioned in the provided passages.",
-     "judge": 0.5,
-     "num_recall": 0.6666666666666666,
-     "latency_s": 17.43,
+     "answer": "Based on the provided passages:\n\n* Net revenue retention rate: Within the range of 110% to 120% (Passage [1])\n* Billings growth: 55% (Passage [2])\n* Total share repurchase amount: $124 million (Passage [4]) for 856,000 shares at an average price of $144.49 per share\n* Focus areas for infrastructure investment: Not mentioned in the provided passages",
+     "judge": 1.0,
+     "num_recall": 1.0,
+     "latency_s": 5.21,
      "trace": {
       "filters": {
        "companies": [
@@ -810,7 +810,7 @@
      "answer": "According to passage [1], during Q2 of fiscal '20, the net revenue retention rate was within the range of approximately 110% to 120%. This is the highest net revenue retention rate mentioned in the passages provided.",
      "judge": 1.0,
      "num_recall": 1.0,
-     "latency_s": 5.14,
+     "latency_s": 5.04,
      "trace": {
       "filters": {
        "companies": [
@@ -904,7 +904,7 @@
      "answer": "According to passage [1], during Q2 of fiscal '20, the net revenue retention rate was within the range of approximately 110% to 120%. This is also mentioned in passages [2] and [3] as the expected range for the remainder of fiscal '20 and Q4 of fiscal '20.\n\nThere is no passage that mentions a higher net revenue retention rate range than this. Therefore, the answer is that Autodesk Inc. maintained the highest net revenue retention rate range of approximately 110% to 120% during Q2 of fiscal '20.",
      "judge": 1.0,
      "num_recall": 1.0,
-     "latency_s": 8.22,
+     "latency_s": 8.48,
      "trace": {
       "filters": {
        "companies": [
@@ -1018,7 +1018,7 @@
      "answer": "Based on the passages:\n\n[1] (Autodesk Inc, 2020-q2) - Net revenue retention rate continued to be within the range of approximately 110% to 120%.\n\n[2] (Autodesk Inc, 2020-q3) - Net revenue retention rate continued to be within the range of 110% to 120%.\n\n[3] (Autodesk Inc, 2020-q4) - Net revenue retention rate was again within the 110% to 120% range.\n\n[4] (Autodesk Inc, 2021-q1) - Our net revenue retention rate was within the 110% to 120% range.\n\nThe highest net revenue retention rate range maintained by Autodesk Inc. during this period is still within the range of 110% to 120%.",
      "judge": 1.0,
      "num_recall": 1.0,
-     "latency_s": 8.14,
+     "latency_s": 8.72,
      "trace": {
       "filters": {
        "companies": [
@@ -1090,7 +1090,7 @@
      "answer": "Based on the provided passages, here are the answers:\n\n[8] (Autodesk Inc, 2023-q3) - \"We again reported record third quarter revenue, non-GAAP operating margin, and free cash flow.\"\n\n[9] (Autodesk Inc, 2023-q1) - \"Today, we reported record first-quarter revenue, non-GAAP operating margin, and free cash flow fueled by strong demand and a robust, competitive performance.\"\n\nNo records are mentioned for Q2 or Q4 in the provided passages.",
      "judge": 0.5,
      "num_recall": 0.0,
-     "latency_s": 8.11,
+     "latency_s": 8.12,
      "trace": {
       "filters": {
        "companies": [
@@ -1185,7 +1185,7 @@
      "answer": "Based on the provided passages, here are the records achieved by Autodesk Inc. in each quarter:\n\n* Q3 2022: Record subscription renewal rates and net revenue retention rate.\n* Q4 2022: Record fourth-quarter revenue, non-GAAP operating margin, and free cash flow.\n* Q1 2023: Record first-quarter revenue, non-GAAP operating margin, and free cash flow.\n* Q2 2023: Record second-quarter revenue, non-GAAP operating margin, and free cash flow.\n* Q3 2023: Record third-quarter revenue, non-GAAP operating margin, and free cash flow.\n\nNote that these records are mentioned in the passages as \"record\" or \"best ever,\" indicating a new high for the company.",
      "judge": 1.0,
      "num_recall": 0.0,
-     "latency_s": 9.71,
+     "latency_s": 10.35,
      "trace": {
       "filters": {
        "companies": [
@@ -1298,7 +1298,7 @@
      "answer": "Based on the provided passages, here are the records achieved by Autodesk Inc. in each quarter:\n\n* Q3 2022: Record subscription renewal rates and net revenue retention rate.\n* Q4 2022: Record fourth-quarter revenue, non-GAAP operating margin, and free cash flow.\n* Q1 2023: Record first-quarter revenue, non-GAAP operating margin, and free cash flow.\n* Q2 2023: Record second-quarter revenue, non-GAAP operating margin, and free cash flow.\n* Q3 2023: Record third-quarter revenue, non-GAAP operating margin, and free cash flow.\n\nNote that these records are mentioned in the passages as \"record\" or \"best ever,\" indicating a new high for the company.",
      "judge": 1.0,
      "num_recall": 0.0,
-     "latency_s": 9.41,
+     "latency_s": 9.99,
      "trace": {
       "filters": {
        "companies": [
@@ -1514,7 +1514,7 @@
      "answer": "Based on the passages provided, the highest growth in billings was experienced in Q2, with a growth rate of 29%.",
      "judge": 1.0,
      "num_recall": null,
-     "latency_s": 4.74,
+     "latency_s": 4.81,
      "trace": {
       "filters": {
        "companies": [
@@ -1628,7 +1628,7 @@
      "answer": "Based on the passages provided, the answer is:\n\n[5] (Autodesk Inc, 2022-q2) Billings accelerated 29% to $1 billion...\n\nThis indicates that the highest growth in billings was experienced in Q2 of 2022.",
      "judge": 1.0,
      "num_recall": null,
-     "latency_s": 4.42,
+     "latency_s": 4.61,
      "trace": {
       "filters": {
        "companies": [
@@ -1735,7 +1735,7 @@
      "answer": "Based on the passages provided, the answer is:\n\n[3] (Autodesk Inc, 2022-q3) ...subscription revenue growing by 21%.\n\nThis indicates that Autodesk Inc achieved the highest subscription revenue growth in the third quarter of fiscal year 2022.",
      "judge": 1.0,
      "num_recall": 0.0,
-     "latency_s": 6.15,
+     "latency_s": 6.33,
      "trace": {
       "filters": {
        "companies": [
@@ -1829,7 +1829,7 @@
      "answer": "Based on the passages provided, the answer is:\n\n[5] (Autodesk Inc, 2022-q3) - Subscription revenue grew by 21%.\n\nThis is the highest subscription revenue growth mentioned in any of the passages.",
      "judge": 0.5,
      "num_recall": 0.0,
-     "latency_s": 5.68,
+     "latency_s": 6.26,
      "trace": {
       "filters": {
        "companies": [
@@ -1943,7 +1943,7 @@
      "answer": "Based on the passages, the answer is:\n\n[4] (Autodesk Inc, 2022-q2) - Subscription revenue grew by 21%.\n\nThis is the highest subscription revenue growth mentioned in any of the quarters.",
      "judge": 0.5,
      "num_recall": 0.0,
-     "latency_s": 3.2,
+     "latency_s": 3.41,
      "trace": {
       "filters": {
        "companies": [
@@ -2015,7 +2015,7 @@
      "answer": "Based on the provided passages, here are the answers:\n\n* 2022-Q4: $3.8 billion (Passage [7])\n* 2023-Q1: $3.7 billion (Passage [6])\n* 2023-Q3: $3.8 billion (Passage [12])",
      "judge": 1.0,
      "num_recall": 1.0,
-     "latency_s": 6.74,
+     "latency_s": 6.5,
      "trace": {
       "filters": {
        "companies": [
@@ -2109,7 +2109,7 @@
      "answer": "Based on the provided passages:\n\n[1] (Autodesk Inc, 2022-q4) Total deferred revenue grew 13% to $3.8 billion.\n\n[2] (Autodesk Inc, 2023-q1) Total deferred revenue grew 12% to $3.7 billion.\n\n[3] (Autodesk Inc, 2023-q2) Total deferred revenue grew 12% to $3.7 billion.\n\n[4] (Autodesk Inc, 2023-q3) Total deferred revenue grew 13% to $3.8 billion.\n\nThere is no passage for 2022-Q1 or 2023-Q1, so we cannot determine the total deferred revenue at the end of those quarters.\n\nTherefore, the answer is:\n\n* 2022-Q4: $3.8 billion\n* 2023-Q1: Not available\n* 2023-Q2: $3.7 billion\n* 2023-Q3: $3.8 billion",
      "judge": 1.0,
      "num_recall": 1.0,
-     "latency_s": 13.0,
+     "latency_s": 13.38,
      "trace": {
       "filters": {
        "companies": [
@@ -2223,7 +2223,7 @@
      "answer": "Based on the passages, here are the answers:\n\n* 2022-Q4: $3.8 billion (Passage [1])\n* 2023-Q1: Not mentioned in Passage [2]\n* 2023-Q2: $3.7 billion (Passage [3])\n* 2023-Q3: $3.8 billion (Passage [4])",
      "judge": 1.0,
      "num_recall": 1.0,
-     "latency_s": 4.4,
+     "latency_s": 4.68,
      "trace": {
       "filters": {
        "companies": [
@@ -2288,7 +2288,7 @@
      "answer": "Based on the provided passages:\n\n[1] (Autodesk Inc, 2022-q3) Total deferred revenue grew 14% to $3.3 billion.\n\n[5] (Autodesk Inc, 2023-q2) Total deferred revenue grew 12% to $3.7 billion.\n\n[6] (Autodesk Inc, 2023-q1) Total deferred revenue grew 12% to $3.7 billion.\n\nThere is no information provided for the other quarters.",
      "judge": 0.5,
      "num_recall": 0.6666666666666666,
-     "latency_s": 8.18,
+     "latency_s": 8.26,
      "trace": {
       "filters": {
        "companies": [
@@ -2382,7 +2382,7 @@
      "answer": "Based on the provided passages:\n\n[1] (Autodesk Inc, 2022-q3) Total deferred revenue grew 14% to $3.3 billion.\n\n[2] (Autodesk Inc, 2022-q4) Total deferred revenue grew 13% to $3.8 billion.\n\n[3] No passage available for Q1 2023.\n\n[4] (Autodesk Inc, 2023-q2) Total deferred revenue grew 12% to $3.7 billion.\n\nThere is no passage available for Q3 and Q4 of 2023.",
      "judge": 0.5,
      "num_recall": 1.0,
-     "latency_s": 9.06,
+     "latency_s": 9.57,
      "trace": {
       "filters": {
        "companies": [
@@ -2496,7 +2496,7 @@
      "answer": "Based on the passages:\n\n[1] (Autodesk Inc, 2022-q3) Total deferred revenue grew 14% to $3.3 billion.\n\n[2] (Autodesk Inc, 2022-q4) Total deferred revenue grew 13% to $3.8 billion.\n\n[3] No mention of total deferred revenue in this passage.\n\n[4] (Autodesk Inc, 2023-q2) Total deferred revenue grew 12% to $3.7 billion.\n\nThe answer is:\n\n* 2022 Q3: $3.3 billion\n* 2022 Q4: $3.8 billion\n* 2023 Q1: Not mentioned\n* 2023 Q2: $3.7 billion",
      "judge": 1.0,
      "num_recall": 1.0,
-     "latency_s": 7.77,
+     "latency_s": 8.18,
      "trace": {
       "filters": {
        "companies": [
@@ -2561,7 +2561,7 @@
      "answer": "Based on the provided passages, here are the net revenue retention rates for each quarter:\n\n* [5] (Autodesk Inc, 2020-q3): Net revenue retention rate continued to be within the range of 110% to 120%.\n* [4] (Autodesk Inc, 2020-q4): Net revenue retention rate was again within the 110% to 120% range.\n* [1] (Autodesk Inc, 2021-q2): Net revenue retention rate was within the 100% to 110% range.\n* No information is provided for Q1 2021.\n\nNote that there is no passage available for Q3 2020 or Q4 2020.",
      "judge": 0.5,
      "num_recall": 1.0,
-     "latency_s": 9.55,
+     "latency_s": 9.86,
      "trace": {
       "filters": {
        "companies": [
@@ -2655,7 +2655,7 @@
      "answer": "Based on the provided passages:\n\n* [1] (Autodesk Inc, 2020-q3) Net revenue retention rate continued to be within the range of 110% to 120%.\n* [5] (Autodesk Inc, 2021-q2) Our net revenue retention rate was within the 100% to 110% range.\n* No information is provided for Q4 2020 and Q1 2021.\n\nTherefore, Autodesk Inc's net revenue retention rates in each quarter from Q3 2020 to Q2 2021 are:\n\n* Q3 2020: Within the range of 110% to 120%.\n* Q4 2020: Not mentioned.\n* Q1 2021: Not mentioned.\n* Q2 2021: Within the 100% to 110% range.",
      "judge": 1.0,
      "num_recall": 1.0,
-     "latency_s": 11.04,
+     "latency_s": 11.29,
      "trace": {
       "filters": {
        "companies": [
@@ -2769,7 +2769,7 @@
      "answer": "Based on the passages, here are the net revenue retention rates for each quarter:\n\n* [1] (Autodesk Inc, 2020-q3): within the range of 110% to 120%\n* [2] (Autodesk Inc, 2020-q4): within the range of 110% to 120%\n* [3] (Autodesk Inc, 2021-q1): within the range of 110% to 120%\n* [5] (Autodesk Inc, 2021-q2): within the range of 100% to 110%\n\nNote that there is no passage for Q1 2020 or Q4 2021.",
      "judge": 1.0,
      "num_recall": 1.0,
-     "latency_s": 7.33,
+     "latency_s": 7.64,
      "trace": {
       "filters": {
        "companies": [
@@ -2848,7 +2848,7 @@
      "answer": "According to passage [8] (Autodesk Inc, 2020-q2), in Q2, the company had $893 million of billings during the quarter, up 48%.",
      "judge": 0.5,
      "num_recall": null,
-     "latency_s": 4.86,
+     "latency_s": 5.1,
      "trace": {
       "filters": {
        "companies": [
@@ -2942,7 +2942,7 @@
      "answer": "Based on the passages provided, the answer is:\n\n[4] (Autodesk Inc, 2020-q2) Billings grew 48% to $893 million.\n\nThis is the highest billings growth percentage mentioned in any of the passages before 2021-q1.",
      "judge": 1.0,
      "num_recall": null,
-     "latency_s": 9.96,
+     "latency_s": 6.23,
      "trace": {
       "filters": {
        "companies": [
@@ -3056,7 +3056,7 @@
      "answer": "Based on the passages, the answer is:\n\n[4] (Autodesk Inc, 2020-q2) Billings grew 48% in Q2.\n\nNote that this question only asks for the quarter before 2021-q1, which means we can look at quarters up to and including 2020.",
      "judge": 1.0,
      "num_recall": null,
-     "latency_s": 4.84,
+     "latency_s": 5.19,
      "trace": {
       "filters": {
        "companies": [
@@ -3170,7 +3170,7 @@
      "answer": "Based on the passages provided:\n\n* Organic revenue decline in Retirement Solutions: 1% (Passage [3])\n* Revenue decline in Health Solutions: 18% (Passage [5])\n* Operating margin expansion: 240 basis points (Passage [4])\n* Operating expenses guidance: Not explicitly stated, but mentioned that operating expenses in the second half of 2020 will be more consistent with underlying expenses in the second half of 2019 excluding restructuring charges (Passage [6])\n* Debt issuance: Not mentioned in the passages provided.",
      "judge": 0.5,
      "num_recall": 0.75,
-     "latency_s": 7.16,
+     "latency_s": 7.43,
      "trace": {
       "filters": {
        "companies": [
@@ -3261,7 +3261,7 @@
      "answer": "Based on the passages provided:\n\n* Organic revenue decline in Retirement Solutions: 1% (Passage [2])\n* Revenue decline in Health Solutions: 18% (Passage [3])\n* Operating margin expansion: 240 basis points (Passage [4])\n* Operating expenses guidance: Not explicitly stated, but mentioned that operating expenses in the second half of 2020 will be more consistent with underlying expenses in the second half of 2019 excluding restructuring charges (Passage [7])\n* Debt issuance: $1 billion, with $600 million used to pay down term debt coming due in September 2020 (Passage [8])",
      "judge": 1.0,
      "num_recall": 1.0,
-     "latency_s": 8.02,
+     "latency_s": 8.49,
      "trace": {
       "filters": {
        "companies": [
@@ -3377,7 +3377,7 @@
      "answer": "Based on the passages:\n\n* Organic revenue decline in Retirement Solutions: 1% (Passage [2])\n* Revenue decline in Health Solutions: 18% (Passage [3])\n* Operating margin expansion: 240 basis points (Passage [4])\n* Operating expenses guidance: Not provided\n* Debt issuance: $1 billion, with $600 million used to pay down term debt coming due in September 2020 (Passage [8])",
      "judge": 1.0,
      "num_recall": 0.75,
-     "latency_s": 5.3,
+     "latency_s": 5.81,
      "trace": {
       "filters": {
        "companies": [
@@ -3472,7 +3472,7 @@
      "answer": "Based on passage [1], Aon plc reported:\n\n* Organic revenue growth of approximately 5% in Q4\n* Share repurchases of approximately 675 million in the quarter and 3.2 billion for the full year\n* Acquisition activity, including the acquisition of ERN, a Mexico-based leader in risk assessment modeling, which expands our catastrophe modeling and consulting capabilities in reinsurance",
      "judge": 1.0,
      "num_recall": 1.0,
-     "latency_s": 6.27,
+     "latency_s": 6.46,
      "trace": {
       "filters": {
        "companies": [
@@ -3563,7 +3563,7 @@
      "answer": "Based on the passages provided:\n\n* Organic revenue growth was 5% in Q4 and 6% for the full year (Passage [1], Passage [5])\n* Share repurchases were $3.2 billion for the full year (Passage [2], Passage [7])\n* Acquisition activity included the acquisition of ERN, a Mexico-based leader in risk assessment modeling, which expands Aon's catastrophe modeling and consulting capabilities in reinsurance (Passage [7])",
      "judge": 1.0,
      "num_recall": 0.5,
-     "latency_s": 7.23,
+     "latency_s": 7.54,
      "trace": {
       "filters": {
        "companies": [
@@ -3676,7 +3676,7 @@
      "answer": "Based on the passages:\n\n* Organic revenue growth was 5% in Q4 (Passage [1])\n* Share repurchases for the full year were $3.2 billion (Passage [2])\n* Acquisition activity included the Q4 acquisition of ERN, a Mexico-based leader in risk assessment modeling, which expands our catastrophe modeling and consulting capabilities in reinsurance (Passage [7])",
      "judge": 1.0,
      "num_recall": 0.5,
-     "latency_s": 5.24,
+     "latency_s": 5.4,
      "trace": {
       "filters": {
        "companies": [
@@ -3768,7 +3768,7 @@
      "answer": "Based on the provided passages:\n\n* [6] (Autodesk Inc, 2020-q1): Net revenue retention rate was within the fiscal '19 range of approximately 110% to 120%.\n* [5] (Autodesk Inc, 2020-q4): Net revenue retention rate was again within the 110% to 120% range.\n* [7] (Autodesk Inc, 2020-q3): Net revenue retention rate continued to be within the range of 110% to 120%.\n* [1] (Autodesk Inc, 2020-q2): Net revenue retention rate was within the range of approximately 110% to 120%.\n\nNote that there is no information provided for net revenue retention rates in quarters before 2020 Q1.",
      "judge": 0.0,
      "num_recall": 0.6666666666666666,
-     "latency_s": 10.24,
+     "latency_s": 10.77,
      "trace": {
       "filters": {
        "companies": [
@@ -3864,7 +3864,7 @@
      "answer": "Based on the provided passages, here are the net revenue retention rates for Autodesk Inc. in each quarter before 2021 Q3:\n\n* 2020 Q1: Within the range of approximately 110% to 120%\n* 2020 Q2: Within the range of approximately 110% to 120%\n* 2020 Q3: Within the range of approximately 110% to 120%\n\nNote that there is no information provided for net revenue retention rates in quarters before 2020.",
      "judge": 1.0,
      "num_recall": 0.6666666666666666,
-     "latency_s": 7.81,
+     "latency_s": 8.13,
      "trace": {
       "filters": {
        "companies": [
@@ -3980,7 +3980,7 @@
      "answer": "Based on the passages, here are the net revenue retention rates for each quarter before 2021 Q3:\n\n[1] (Autodesk Inc, 2020-q1): Within the fiscal '19 range of approximately 110% to 120%\n\n[2] (Autodesk Inc, 2020-q2): Within the range of approximately 110% to 120%\n\n[3] (Autodesk Inc, 2020-q3): Within the range of 110% to 120%\n\n[4] (Autodesk Inc, 2020-q4): Within the 110% to 120% range\n\nNote that there is no information provided for net revenue retention rates in [5] and [6], which are related to 2021 Q1.",
      "judge": 0.5,
      "num_recall": 0.6666666666666666,
-     "latency_s": 8.72,
+     "latency_s": 9.22,
      "trace": {
       "filters": {
        "companies": [
@@ -4075,7 +4075,7 @@
      "answer": "Based on the provided passages, here are the net revenue retention rates for each quarter:\n\n* Q2 2020: Within the range of approximately 110% to 120%\n* Q4 2020: Within the range of 110% to 120%\n* Q1 2021: Within the range of 110% to 120%\n* Q2 2021: Within the 100% to 110% range\n* Q3 2021: Remained within the 100% to 110% range\n* Q4 2021: Remained within the 100% to 110% range\n* Q1 2022: Expected to remain above 100%, but move below the current range of 110% to 120%\n\nNote that there is no passage for Q3 2020, so I couldn't find the net revenue retention rate for that quarter.",
      "judge": 0.5,
      "num_recall": 1.0,
-     "latency_s": 11.9,
+     "latency_s": 12.93,
      "trace": {
       "filters": {
        "companies": [
@@ -4173,7 +4173,7 @@
      "answer": "Based on the provided passages, here are the answers:\n\n[1] (Autodesk Inc, 2020-q2) Net revenue retention rate continued to be within the range of approximately 110% to 120%.\n\n[2] (Autodesk Inc, 2020-q3) Net revenue retention rate continued to be within the range of 110% to 120%.\n\n[3] (Autodesk Inc, 2020-q4) Net revenue retention rate was again within the 110% to 120% range.\n\n[4] (Autodesk Inc, 2021-q1) Our net revenue retention rate was within the 110% to 120% range.",
      "judge": 1.0,
      "num_recall": 0.6666666666666666,
-     "latency_s": 8.74,
+     "latency_s": 9.5,
      "trace": {
       "filters": {
        "companies": [
@@ -4289,7 +4289,7 @@
      "answer": "Based on the provided passages:\n\n[1] (Autodesk Inc, 2020-q2) Net revenue retention rate continued to be within the range of approximately 110% to 120%.\n\n[2] (Autodesk Inc, 2020-q3) Net revenue retention rate continued to be within the range of 110% to 120%.\n\n[3] (Autodesk Inc, 2020-q4) Net revenue retention rate was again within the 110% to 120% range.\n\n[4] (Autodesk Inc, 2021-q1) Our net revenue retention rate was within the 110% to 120% range. (Note: This passage does not provide a specific figure for Q1 of 2021.)\n\n[5] (Autodesk Inc, 2021-q1) We expect our net revenue retention rate to remain above 100% but move below the current range of 110% to 120% for the rest of the year.\n\n[6] (Autodesk Inc, 2021-q2) Our net revenue retention rate was within the 100% to 110% range.\n\n[7] (Autodesk Inc, 2021-q2) We expect our net revenue retention rate to remain between 100% and 110% for the rest of the year.\n\n[8] (Autodesk Inc, 2021-q3) Our net revenue retention rate remained within the 100% to 110% range we",
      "judge": 1.0,
      "num_recall": 1.0,
-     "latency_s": 16.21,
+     "latency_s": 17.11,
      "trace": {
       "filters": {
        "companies": [
@@ -4414,7 +4414,7 @@
      "answer": "According to passage [2], Aon plc's:\n\n* Adjusted EPS grew 12% to $13.39.\n* Share buybacks exceeded $3.2 billion.\n* Organic revenue growth was 6%.\n\nNote that these figures are mentioned in the passage as part of the company's full-year 2022 results.",
      "judge": 1.0,
      "num_recall": 0.6666666666666666,
-     "latency_s": 5.87,
+     "latency_s": 6.48,
      "trace": {
       "filters": {
        "companies": [
@@ -4505,7 +4505,7 @@
      "answer": "According to passage [2], Aon plc's:\n\n* Adjusted EPS grew 12% to $13.39.\n* Share buybacks totaled $3.2 billion.\n* Organic revenue growth was 6%.\n\nNote that these figures are mentioned in the passage as part of the company's full-year 2022 results.",
      "judge": 1.0,
      "num_recall": 0.6666666666666666,
-     "latency_s": 5.73,
+     "latency_s": 6.06,
      "trace": {
       "filters": {
        "companies": [
@@ -4618,7 +4618,7 @@
      "answer": "Based on passages [2], [4], and [6]:\n\n* Adjusted EPS growth: 12% to $13.39\n* Share repurchases: $3.2 billion\n* Organic revenue growth: 6%\n\nNote that these figures are mentioned in the passages as part of Aon plc's full-year 2022 results.",
      "judge": 1.0,
      "num_recall": 0.6666666666666666,
-     "latency_s": 4.66,
+     "latency_s": 5.01,
      "trace": {
       "filters": {
        "companies": [
@@ -4710,7 +4710,7 @@
      "answer": "According to passage [6], Autodesk Inc. achieved a subscription plan revenue growth of 35% in Q1 (First Quarter) of 2021.",
      "judge": 1.0,
      "num_recall": null,
-     "latency_s": 4.67,
+     "latency_s": 4.9,
      "trace": {
       "filters": {
        "companies": [
@@ -4804,7 +4804,7 @@
      "answer": "According to passage [2], Autodesk Inc. achieved a subscription plan revenue growth of 27% in Q2 2021.",
      "judge": 0.0,
      "num_recall": null,
-     "latency_s": 4.83,
+     "latency_s": 4.97,
      "trace": {
       "filters": {
        "companies": [
@@ -4918,7 +4918,7 @@
      "answer": "Based on the passages, we can find the answer as follows:\n\n[1] (Autodesk Inc, 2021-q1) Subscription plan revenue growing by 35%\n\n[2] (Autodesk Inc, 2021-q2) Subscription plan revenue growing by 27%\n\n[3] (Autodesk Inc, 2021-q3) Subscription plan revenue growing by 24%\n\n[4] (Autodesk Inc, 2021-q4) No specific percentage mentioned\n\nThe highest subscription plan revenue growth percentage mentioned is 35% in Q1.",
      "judge": 1.0,
      "num_recall": null,
-     "latency_s": 6.15,
+     "latency_s": 6.31,
      "trace": {
       "filters": {
        "companies": [
@@ -4990,7 +4990,7 @@
      "answer": "Based on the provided passages:\n\n* [2] (Autodesk Inc, 2021-q1) Our net revenue retention rate was within the 110% to 120% range.\n* [1] (Autodesk Inc, 2021-q2) In Q2, our net revenue retention rate was within the 100% to 110% range.\n* [5] (Autodesk Inc, 2021-q3) Our net revenue retention rate remained within the 100% to 110% range we laid out in our guidance.\n* [8] (Autodesk Inc, 2021-q4) Our net revenue retention rate remained within the 100 to 110 percentage range we laid out in our guidance.\n* [11] (Autodesk Inc, 2022-q1) No specific figure is mentioned for Q1 2022.\n\nSo, Autodesk Inc.'s net revenue retention rates were:\n\n* 110% to 120% (Q1 2021)\n* 100% to 110% (Q2 2021)\n* 100% to 110% (Q3 2021)\n* 100 to 110% (Q4 2021)\n\nNote that the figure for Q1 2022 is not provided in the passages.",
      "judge": 1.0,
      "num_recall": 1.0,
-     "latency_s": 15.57,
+     "latency_s": 16.88,
      "trace": {
       "filters": {
        "companies": [
@@ -5085,7 +5085,7 @@
      "answer": "Based on the provided passages:\n\n[1] (Autodesk Inc, 2021-q1) Our net revenue retention rate was within the 110% to 120% range.\n\n[4] (Autodesk Inc, 2021-q2) We expect our net revenue retention rate to remain between 100% and 110% for the rest of the year.\n\n[5] (Autodesk Inc, 2021-q3) Our net revenue retention rate remained within the 100% to 110% range we laid out in our guidance.\n\n[7] (Autodesk Inc, 2021-q4) Our net revenue retention rate remained within the 100 to 110 percentage range we laid out in our guidance.\n\n[8] (Autodesk Inc, 2021-q4) We expect product subscription renewal rates to continue to be very healthy, and our net revenue retention rate to remain between 100% and 110%.\n\n[9] (Autodesk Inc, 2022-q1) Reflecting the business-critical nature of our products to our customers, our net revenue retention rate remained within the 100% to 110% range.\n\nThe answer is:\n\n* 2021 Q1: Within the 110% to 120% range\n* 2021 Q2: Expected to remain between 100% and 110%\n* 2021 Q3: Remained within the 100% to 110% range\n* 2021",
      "judge": 1.0,
      "num_recall": 1.0,
-     "latency_s": 17.35,
+     "latency_s": 18.84,
      "trace": {
       "filters": {
        "companies": [
@@ -5200,7 +5200,7 @@
      "answer": "Based on the provided passages, here are the answers:\n\n[1] (Autodesk Inc, 2021-q1) Net revenue retention rate within the 110% to 120% range.\n\n[3] (Autodesk Inc, 2021-q2) Within the 100% to 110% range.\n\n[4] (Autodesk Inc, 2021-q2) Expected to remain between 100% and 110% for the rest of the year.\n\n[5] (Autodesk Inc, 2021-q3) Remained within the 100% to 110% range.\n\n[6] (Autodesk Inc, 2021-q3) Expected to remain between 100% and 110% for the quarter.\n\n[7] (Autodesk Inc, 2021-q4) Remained within the 100% to 110% range.\n\n[8] (Autodesk Inc, 2021-q4) No specific figure mentioned.\n\n[9] (Autodesk Inc, 2022-q1) Remained within the 100% to 110% range.\n\nSo, Autodesk Inc.'s net revenue retention rate in each quarter from 2021 Q1 to 2022 Q1 is:\n\n* 2021 Q1: Within the 110% to 120% range.\n* 2021 Q2: Within the 100% to 110% range.\n* 2021 Q3: Remained within the",
      "judge": 1.0,
      "num_recall": 1.0,
-     "latency_s": 15.54,
+     "latency_s": 16.51,
      "trace": {
       "filters": {
        "companies": [
@@ -5308,7 +5308,7 @@
      "answer": "Based on the passages, we can find the answer as follows:\n\n[4] (Autodesk Inc, 2021-q2) ...our products subscription renewal rates improved on a sequential basis... This passage indicates that the net revenue retention rate was within the 100% to 110% range in Q2.\n\n[8] (Autodesk Inc, 2021-q3) ...our net revenue retention rate remained within the 100% to 110% range we laid out in our guidance. This passage also indicates that the net revenue retention rate was within the same range in Q3.\n\nHowever, there is no mention of the highest net revenue retention rate in any other quarter. Therefore, it can be inferred that the highest net revenue retention rate during 2021 was either in Q2 or Q3, but we cannot determine which one specifically without more information.",
      "judge": 0.5,
      "num_recall": null,
-     "latency_s": 11.51,
+     "latency_s": 12.37,
      "trace": {
       "filters": {
        "companies": [
@@ -5402,7 +5402,7 @@
      "answer": "According to passage [3] (Autodesk Inc, 2021-q2), \"Our product subscription renewal rates improved on a sequential basis which is a strong endorsement of the strategic nature of our products, and stickiness of our customer base in this new business model.\"\n\nHowever, there is no specific mention of the highest net revenue retention rate during 2021.",
      "judge": 0.0,
      "num_recall": null,
-     "latency_s": 7.0,
+     "latency_s": 7.22,
      "trace": {
       "filters": {
        "companies": [
@@ -5516,7 +5516,7 @@
      "answer": "Based on the passages provided, we can see that:\n\n* In Q2 (Passage [3]), the net revenue retention rate was within the 100% to 110% range.\n* In Q3 (Passage [5]), the net revenue retention rate remained within the 100% to 110% range.\n* In Q4 (Passages [7] and [8]), the net revenue retention rate remained between 100% and 110%.\n\nHowever, we cannot determine which quarter had the highest net revenue retention rate based on the information provided.",
      "judge": 0.0,
      "num_recall": null,
-     "latency_s": 6.61,
+     "latency_s": 6.98,
      "trace": {
       "filters": {
        "companies": [
@@ -5609,7 +5609,7 @@
      "answer": "Based on the provided passages:\n\n[1] (Autodesk Inc, 2022-q4) Total deferred revenue grew 13% to $3.8 billion.\n\n[2] (Autodesk Inc, 2023-q1) Total deferred revenue grew 12% to $3.7 billion.\n\n[3] (Autodesk Inc, 2023-q2) Total deferred revenue grew 12% to $3.7 billion.\n\nThere is no information provided for the growth of total deferred revenue in Q4 2022 or Q1 2023 beyond these passages.",
      "judge": 1.0,
      "num_recall": 1.0,
-     "latency_s": 8.64,
+     "latency_s": 9.34,
      "trace": {
       "filters": {
        "companies": [
@@ -5702,7 +5702,7 @@
      "answer": "Based on the provided passages:\n\n[1] (Autodesk Inc, 2022-q4) Total deferred revenue grew 13% to $3.8 billion.\n\n[2] (Autodesk Inc, 2023-q1) Total deferred revenue grew 12% to $3.7 billion.\n\n[3] (Autodesk Inc, 2023-q2) Total deferred revenue grew 12% to $3.7 billion.\n\nThere is no information provided for the growth of total deferred revenue in Q4 2022 or Q1 2023 beyond these passages.",
      "judge": 1.0,
      "num_recall": 1.0,
-     "latency_s": 8.93,
+     "latency_s": 9.42,
      "trace": {
       "filters": {
        "companies": [
@@ -5815,7 +5815,7 @@
      "answer": "Based on the passages:\n\n[1] (Autodesk Inc, 2022-q4) Total deferred revenue grew 13% to $3.8 billion.\n\n[2] (Autodesk Inc, 2023-q1) Total deferred revenue grew 12% to $3.7 billion.\n\n[3] (Autodesk Inc, 2023-q2) Total deferred revenue grew 12% to $3.7 billion.\n\nSo, total deferred revenue for Autodesk Inc grew:\n\n* 13% in Q4 2022\n* 12% in Q1 2023\n* 12% in Q2 2023",
      "judge": 1.0,
      "num_recall": 1.0,
-     "latency_s": 6.42,
+     "latency_s": 7.07,
      "trace": {
       "filters": {
        "companies": [
@@ -5872,7 +5872,7 @@
      "answer": "Based on passage [1], Aon plc's:\n\n* Operating margin expansion was 110 basis points.\n* Adjusted EPS growth was 5%.\n* Adjusted operating margin expansion was not explicitly mentioned.\n\nNote that these figures are for the quarter, but it is possible to infer the year-to-date figures from other passages.",
      "judge": 1.0,
      "num_recall": 0.6666666666666666,
-     "latency_s": 5.31,
+     "latency_s": 5.52,
      "trace": {
       "filters": {
        "companies": [
@@ -5963,7 +5963,7 @@
      "answer": "Based on passage [4], Aon plc's:\n\n* Operating margin expansion was not explicitly mentioned.\n* Adjusted EPS growth was 5% in Q2 and 6% year to date (passage [5]).\n* Adjusted operating margin expansion was 90 basis points driven by revenue growth and efficiencies from Aon Business Services, as mentioned in passage [4].",
      "judge": 0.5,
      "num_recall": 0.3333333333333333,
-     "latency_s": 5.88,
+     "latency_s": 6.24,
      "trace": {
       "filters": {
        "companies": [
@@ -6076,7 +6076,7 @@
      "answer": "Based on the passages:\n\n* Operating margin expansion: Not explicitly stated in any passage. However, [4] mentions \"90 basis points of adjusted operating margin expansion\" for the first half (not specifically Q2).\n* Adjusted EPS growth: 5% in Q2 and 6% year to date ([5])\n* Adjusted operating margin expansion: 90 basis points for the first half (not specifically Q2) ([4])",
      "judge": 0.5,
      "num_recall": 0.3333333333333333,
-     "latency_s": 4.64,
+     "latency_s": 5.19,
      "trace": {
       "filters": {
        "companies": [
@@ -6147,7 +6147,7 @@
      "answer": "According to passage [1], Aon plc's:\n\n* Total revenue growth was 26%\n* Adjusted operating income growth was 28%\n* Organic revenue growth was 7%\n* Operating margin expansion was 70 basis points (from the combined 2023 baseline)\n\nNote that these figures are based on year-to-date performance, not just Q3.",
      "judge": 1.0,
      "num_recall": 1.0,
-     "latency_s": 5.86,
+     "latency_s": 6.0,
      "trace": {
       "filters": {
        "companies": [
@@ -6238,7 +6238,7 @@
      "answer": "According to passage [1], Aon plc's:\n\n* Total revenue growth was 26%\n* Adjusted operating income growth was 28%\n* Organic revenue growth was 7%\n* Operating margin expansion was 70 basis points (from a combined 2023 baseline)\n\nNote that these figures are based on the company's year-to-date performance, which includes roughly five months with NFP.",
      "judge": 1.0,
      "num_recall": 1.0,
-     "latency_s": 6.49,
+     "latency_s": 6.57,
      "trace": {
       "filters": {
        "companies": [
@@ -6352,7 +6352,7 @@
      "answer": "According to passage [1], Aon plc's:\n\n* Total revenue growth was 26%\n* Adjusted operating income growth was 28%\n* Organic revenue growth was 7%\n* Operating margin expansion was 70 basis points (from a combined 2023 baseline)\n\nNote that these figures are based on the company's results for the third quarter of 2024, as reported in passage [1].",
      "judge": 1.0,
      "num_recall": 1.0,
-     "latency_s": 5.7,
+     "latency_s": 6.23,
      "trace": {
       "filters": {
        "companies": [
@@ -6466,7 +6466,7 @@
      "answer": "Based on the passages provided:\n\n[1] (Autodesk Inc, 2024-q4) Billings declined 19% in the quarter...\n\n[2] No mention of billings.\n\n[3] No mention of billings.\n\n[4] No mention of billings.\n\n[5] No mention of billings.\n\n[6] No mention of billings.\n\n[7] No mention of billings.\n\n[8] No mention of billings.\n\n[9] No mention of billings.\n\n[10] Excluding the tailwind from our largest ever EBA, total RPO growth decelerated modestly in Q3 as expected when compared to Q2...\n\n[11] Incrementally, FX and co-terming have been slightly more of a headwind to billings than we expected.",
      "judge": 1.0,
      "num_recall": 0.75,
-     "latency_s": 10.73,
+     "latency_s": 11.16,
      "trace": {
       "filters": {
        "companies": [
@@ -6560,7 +6560,7 @@
      "answer": "Based on the provided passages:\n\n* [1] Billings increased 4% to $1.2 billion in Q1 2024.\n* [3] Billings declined 8% in Q2 2024, resulting from the transition from upfront to annual billings for multiyear contracts.\n* [4] Billings declined 11% in Q3 2024, also due to the transition from upfront to annual billings for multiyear contracts.\n* [7] Billings declined 19% in Q4 2024, resulting from the transition from upfront to annual billings for multiyear contracts.\n\nNote that these changes are primarily driven by the company's transition from upfront to annual billings for multiyear contracts.",
      "judge": 1.0,
      "num_recall": 1.0,
-     "latency_s": 10.55,
+     "latency_s": 11.18,
      "trace": {
       "filters": {
        "companies": [
@@ -6674,7 +6674,7 @@
      "answer": "Based on the passages, here's how Autodesk Inc.'s billings changed in each quarter:\n\n* Q1 2024: Billings increased 4% to $1.2 billion.\n* Q2 2024: Billings declined 8%.\n* Q3 2024: Billings declined 11%.\n* Q4 2024: Billings declined 19%.\n\nNote that the decline in billings is primarily due to the transition from upfront to annual billings for multiyear contracts.",
      "judge": 1.0,
      "num_recall": 1.0,
-     "latency_s": 6.55,
+     "latency_s": 6.74,
      "trace": {
       "filters": {
        "companies": [
@@ -6774,7 +6774,7 @@
      "answer": "Based on the provided passages, we can extract the following information:\n\n[5] (Autodesk Inc, 2024-q1) ...Q1 was strong. The overall momentum of the business was similar to last quarter, with new subscriber growth decelerating a bit and renewal rates improving a bit quarter over quarter such that current remaining performance obligation growth was the same as last quarter.\n\n[10] (Autodesk Inc, 2024-q2) ...Our Q2 performance, growing adoption and token consumption within enterprise business agreements, and strong renewal rates...\n\nUnfortunately, there is no specific information provided about billings in these passages.",
      "judge": 0.0,
      "num_recall": 0.0,
-     "latency_s": 9.24,
+     "latency_s": 9.56,
      "trace": {
       "filters": {
        "companies": [
@@ -6870,7 +6870,7 @@
      "answer": "Based on the provided passages, here are the billings figures for each quarter:\n\n[1] (Autodesk Inc, 2023-q1) Billings increased 16% to $1.1 billion.\n\n[3] (Autodesk Inc, 2023-q2) Billings increased 17% to $1.2 billion.\n\n[6] (Autodesk Inc, 2023-q3) No billings figure mentioned in this passage.\n\n[7] (Autodesk Inc, 2023-q4) Billings increased 28% to $2.1 billion.\n\n[10] (Autodesk Inc, 2024-q1) Billings increased 4% to $1.2 billion.\n\n[12] (Autodesk Inc, 2024-q2) Billings declined 8%.\n\nNote that there is no billings figure mentioned for Q3 of 2023 in the provided passages.",
      "judge": 1.0,
      "num_recall": 0.8,
-     "latency_s": 11.74,
+     "latency_s": 12.51,
      "trace": {
       "filters": {
        "companies": [
@@ -6984,7 +6984,7 @@
      "answer": "Based on the provided passages, here are the billings figures for each quarter:\n\n[1] (Autodesk Inc, 2023-q1) Billings increased 16% to $1.1 billion.\n\n[3] (Autodesk Inc, 2023-q2) Billings increased 17% to $1.2 billion.\n\n[6] (Autodesk Inc, 2023-q3) Billings increased 16% to $1.4 billion.\n\n[8] (Autodesk Inc, 2023-q4) Billings increased 28% to $2.1 billion.\n\n[11] (Autodesk Inc, 2024-q1) No billings figure provided.\n\n[12] (Autodesk Inc, 2024-q2) Billings declined 8%.\n\nNote that the billings figures are not available for Q1 of 2024 in passage [11].",
      "judge": 1.0,
      "num_recall": 1.0,
-     "latency_s": 11.24,
+     "latency_s": 11.81,
      "trace": {
       "filters": {
        "companies": [
@@ -7107,7 +7107,7 @@
      "answer": "According to passage [8] (Autodesk Inc, 2024-q1), total deferred revenue increased 20% to $4.5 billion in Q1 fiscal 2024.\n\nHowever, according to passage [9] (Autodesk Inc, 2024-q2), total deferred revenue increased only 14% to $4.2 billion in Q2 fiscal 2024.\n\nTherefore, the highest increase in total deferred revenue after 2023 was achieved in Q1 fiscal 2024 with a 20% increase.",
      "judge": 1.0,
      "num_recall": null,
-     "latency_s": 8.25,
+     "latency_s": 8.54,
      "trace": {
       "filters": {
        "companies": [
@@ -7201,7 +7201,7 @@
      "answer": "According to passage [6], Autodesk Inc achieved a 40% constant currency revenue growth in the fourth quarter of fiscal 2024. However, there is no mention of an increase in total deferred revenue in that passage.\n\nAccording to passage [1], total deferred revenue increased 20% to $4.5 billion in Q1 2024.\n\nAccording to passage [2], total deferred revenue increased 14% to $4.2 billion in Q2 2024.\n\nAccording to passage [3], total deferred revenue increased 6% to $4 billion in Q3 2024.\n\nAccording to passage [4], total deferred revenue decreased 7% to $4.3 billion in Q4 2024.\n\nTherefore, the highest increase in total deferred revenue after 2023 was in Q1 2024, which saw a 20% increase.",
      "judge": 1.0,
      "num_recall": null,
-     "latency_s": 11.74,
+     "latency_s": 12.4,
      "trace": {
       "filters": {
        "companies": [
@@ -7315,7 +7315,7 @@
      "answer": "Based on the passages, the answer is:\n\n2024-q1: Total deferred revenue increased 20% to $4.5 billion.\n\nThis is the highest increase mentioned in any of the quarters after 2023.",
      "judge": 1.0,
      "num_recall": null,
-     "latency_s": 2.93,
+     "latency_s": 3.11,
      "trace": {
       "filters": {
        "companies": [
@@ -7380,7 +7380,7 @@
      "answer": "Based on the provided passages, I found the following information:\n\n[7] (Autodesk Inc, 2024-q1) Debbie Clifford -- Chief Financial Officer Thanks, Andrew. Amidst the more challenging macroeconomic environment and ongoing headwinds from currency and Russia, Q1 was strong. The overall momentum of the business was similar to last quarter, with new subscriber growth decelerating a bit and renewal rates improving a bit quarter over quarter such that current remaining performance obligation growth was the same as last quarter.\n\n[8] (Autodesk Inc, 2023-q3) Debbie Clifford -- Chief Financial Officer Thanks, Andrew. In a more challenging macroeconomic environment, Autodesk performed in line with our expectations in the third quarter, excluding the impact of in-quarter currency movements on revenue.\n\nUnfortunately, I did not find any information about billings for each quarter from 2023-Q1 to 2024-Q1. The passages only provide general information about the company's performance and outlook, but do not specifically mention billings.",
      "judge": 0.0,
      "num_recall": 0.0,
-     "latency_s": 12.81,
+     "latency_s": 13.16,
      "trace": {
       "filters": {
        "companies": [
@@ -7475,7 +7475,7 @@
      "answer": "Based on the provided passages, here are the billings figures for each quarter:\n\n[1] (Autodesk Inc, 2023-q1) Billings increased 16% to $1.1 billion.\n\n[3] (Autodesk Inc, 2023-q2) Billings increased 17% to $1.2 billion.\n\n[6] (Autodesk Inc, 2023-q3) Billings increased 16% to $1.4 billion.\n\n[8] (Autodesk Inc, 2023-q4) Billings increased 28% to $2.1 billion.\n\n[11] (Autodesk Inc, 2024-q1) Billings increased 4% to $1.2 billion.\n\nNote that the billings figure for 2024-Q1 is affected by the transition from upfront to annual billings for multiyear contracts, which started on March 28.",
      "judge": 1.0,
      "num_recall": 1.0,
-     "latency_s": 11.84,
+     "latency_s": 12.42,
      "trace": {
       "filters": {
        "companies": [
@@ -7588,7 +7588,7 @@
      "answer": "Based on the provided passages, here are the billings for each quarter:\n\n[1] (Autodesk Inc, 2023-q1) Billings increased 16% to $1.1 billion.\n\n[3] (Autodesk Inc, 2023-q2) Billings increased 17% to $1.2 billion.\n\n[6] (Autodesk Inc, 2023-q3) Billings increased 16% to $1.4 billion.\n\n[8] (Autodesk Inc, 2023-q4) Billings increased 28% to $2.1 billion.\n\n[12] (Autodesk Inc, 2024-q1) No billings figure is provided for this quarter.\n\nSo, the answer is:\n\n* 2023-Q1: $1.1 billion\n* 2023-Q2: $1.2 billion\n* 2023-Q3: $1.4 billion\n* 2023-Q4: $2.1 billion",
      "judge": 1.0,
      "num_recall": 1.0,
-     "latency_s": 12.07,
+     "latency_s": 12.96,
      "trace": {
       "filters": {
        "companies": [
@@ -7710,7 +7710,7 @@
      "answer": "According to passage [1], Autodesk Inc. experienced a 19% decline in billings in Q4 fiscal 2024, which is the largest decline mentioned in any of the passages provided.",
      "judge": 1.0,
      "num_recall": null,
-     "latency_s": 5.03,
+     "latency_s": 5.14,
      "trace": {
       "filters": {
        "companies": [
@@ -7803,7 +7803,7 @@
      "answer": "According to passage [1], Autodesk Inc. experienced a billings decline of 8% in Q2, due to the transition from upfront to annual billings for multiyear contracts.\n\nHowever, according to passages [5] and [7], the company also experienced a billings decline of 19% in Q4, resulting from the same transition.\n\nTherefore, it appears that Autodesk Inc. experienced the largest decline in billings in Q4 (2024-Q4), with a decline of 19%.",
      "judge": 1.0,
      "num_recall": null,
-     "latency_s": 8.3,
+     "latency_s": 8.61,
      "trace": {
       "filters": {
        "companies": [
@@ -7916,7 +7916,7 @@
      "answer": "Based on the passages, we can see that:\n\n* In Q2 (Passage [1]), billings declined 8%.\n* In Q3 (Passage [2]), billings declined 11%.\n* In Q4 (Passage [5]), billings declined 19%.\n\nTherefore, the largest decline in billings occurred in Q4, with a decline of 19%.",
      "judge": 1.0,
      "num_recall": null,
-     "latency_s": 4.95,
+     "latency_s": 5.14,
      "trace": {
       "filters": {
        "companies": [
@@ -8001,7 +8001,7 @@
      "answer": "Based on the passages provided, we can see that:\n\n* [6] (Autodesk Inc, 2024-q1) mentions that Q1 was strong and that some upfront revenue expected to hit in Q1 will now be expected later in the year.\n* [9] (Autodesk Inc, 2024-q2) mentions that the second quarter saw a boost in billings, free cash flow, and subscription revenue.\n\nHowever, we do not have information on the first quarter of 2023 or any other quarters before Q1 2024. Therefore, we cannot determine the highest increase in billings from 2023-Q1 to 2024-Q3.\n\nBut if you're asking about the highest increase in billings within the provided passages, it would be [9] (Autodesk Inc, 2024-q2) which mentions that some of that strength came through in the second quarter, which was earlier than expected and boosted billings.",
      "judge": 0.5,
      "num_recall": null,
-     "latency_s": 12.18,
+     "latency_s": 12.59,
      "trace": {
       "filters": {
        "companies": [
@@ -8098,7 +8098,7 @@
      "answer": "Based on the passages, the highest increase in billings is seen in 2024-Q2, where billings increased by 28% to $2.1 billion.\n\nPassage [7] (Autodesk Inc, 2023-q4): \"Billings increased 28% to $2.1 billion, our first quarter over $2 billion, reflecting continued solid underlying demand and a tailwind from both our largest multiyear renewal cohort and the pending removal of the discount for multiyear contracts billed upfront.\"\n\nPassage [10] (Autodesk Inc, 2024-q2): \"Billings increased 4% to $1.2 billion, primarily reflecting growing renewal rates and early renewals, partly offset by about one month of annual billings for most multiyear contracts.\"",
      "judge": 0.0,
      "num_recall": null,
-     "latency_s": 10.38,
+     "latency_s": 10.9,
      "trace": {
       "filters": {
        "companies": [
@@ -8213,7 +8213,7 @@
      "answer": "According to the passages, the highest increase in billings was experienced in Q4-2023, with a 28% increase to $2.1 billion.\n\nPassage [8] states:\n\n\"Billings increased 28% to $2.1 billion, our first quarter over $2 billion, reflecting continued solid underlying demand and a tailwind from both our largest multiyear renewal cohort and the pending removal of the discount for multiyear contracts billed upfront.\"",
      "judge": 1.0,
      "num_recall": null,
-     "latency_s": 6.86,
+     "latency_s": 7.26,
      "trace": {
       "filters": {
        "companies": [
@@ -8337,7 +8337,7 @@
      "answer": "Based on the provided passages, I found the following information:\n\n[1] (Autodesk Inc, 2024-q4) Billings declined 19% in the quarter...\n\n[3] (Autodesk Inc, 2024-q3) ...total RPO growth decelerated modestly in Q3 as expected when compared to Q2, mostly due to the lower mix of multiyear contracts in fiscal '24 when compared to fiscal '23.\n\n[8] (Autodesk Inc, 2022-q3) ...we grew RPO and billings 18% and 16%, respectively, despite a tougher compare versus last year.\n\nFrom these passages, it appears that the largest billings increase for Autodesk Inc was in Q2 of 2024, with an increase of 20%.",
      "judge": 0.0,
      "num_recall": null,
-     "latency_s": 10.7,
+     "latency_s": 11.09,
      "trace": {
       "filters": {
        "companies": [
@@ -8426,7 +8426,7 @@
      "answer": "Based on the provided passages, the largest billings increase was in Q2 2024, with a 29% increase.",
      "judge": 0.0,
      "num_recall": null,
-     "latency_s": 4.84,
+     "latency_s": 4.99,
      "trace": {
       "filters": {
        "companies": [
@@ -8533,7 +8533,7 @@
      "answer": "Based on the passages, the largest billings increase was in Q3 2020, with a growth rate of 55%.",
      "judge": 1.0,
      "num_recall": null,
-     "latency_s": 3.81,
+     "latency_s": 3.97,
      "trace": {
       "filters": {
        "companies": [
@@ -8649,7 +8649,7 @@
      "answer": "Based on the passages provided:\n\n* Total revenue growth: 26% (Passage [1])\n* Adjusted operating margin: 24.6%, up 70 basis points year over year from our combined 2023 margin baseline (Passage [1])\n* Organic revenue growth: 7% (Passages [3], [4], and [9])\n* Operating margin expansion: 30 basis points in the quarter, and 70 basis points year-to-date (Passage [5])",
      "judge": 0.0,
      "num_recall": 1.0,
-     "latency_s": 7.2,
+     "latency_s": 7.37,
      "trace": {
       "filters": {
        "companies": [
@@ -8740,7 +8740,7 @@
      "answer": "According to passage [1], Aon plc's:\n\n* Total revenue growth was 26%.\n* Adjusted operating margin was 24.6%, an increase of 70 basis points year over year from the combined 2023 baseline.\n* Organic revenue growth was 7%.\n* Operating margin expansion was 70 basis points in the quarter and year-to-date.\n\nAccording to passage [3], Aon plc's:\n\n* Adjusted operating income growth was 28%.\n\nNote that these figures are based on the passages provided, but may not be comprehensive or up-to-date.",
      "judge": 1.0,
      "num_recall": 1.0,
-     "latency_s": 8.07,
+     "latency_s": 8.4,
      "trace": {
       "filters": {
        "companies": [
@@ -8854,7 +8854,7 @@
      "answer": "Based on the passages provided:\n\n* Total revenue growth: 26% (Passage [1])\n* Adjusted operating margin: 24.6%, up 70 basis points year over year from our combined 2023 margin baseline (Passage [1])\n* Organic revenue growth: 7% (Passages [2], [4], and [6])\n* Operating margin expansion: 30 basis points (Passage [7])",
      "judge": 0.0,
      "num_recall": 1.0,
-     "latency_s": 5.82,
+     "latency_s": 6.05,
      "trace": {
       "filters": {
        "companies": [

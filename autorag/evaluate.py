@@ -97,7 +97,7 @@ def to_markdown(summary, meta):
             a = summary[s].get(k)
             cells += [str(a["accuracy"]), str(a["num_recall"]), str(a["latency_s"]), str(a["prompt_tokens"])] if a else ["-"] * 4
             n = a["n"] if a else n
-        lines.append(f"| {k} | " + " | ".join(cells) + f" | {n} |")
+        lines.append(f"| {k.replace('|', ' / ')} | " + " | ".join(cells) + f" | {n} |")
     return "\n".join(lines) + "\n"
 
 
