@@ -18,9 +18,26 @@ def _pq(m):
     return f"{m.group(3)}-q{m.group(4)}"
 
 
+def _generic_patterns():
+    """Companies without a hand-written pattern: match the first word of the company name or the ticker."""
+    from .data import COMPANIES, load_transcripts
+    out = {}
+    for d in load_transcripts():
+        if d["ticker"] not in COMPANY_PATTERNS and d["ticker"] in COMPANIES:
+            word = re.sub(r"[^a-z0-9]", "", d["company"].split()[0].lower())
+            out[d["ticker"]] = rf"\b{word}\b|\b{d['ticker'].split('_')[0].lower()}\b"
+    return out
+
+
+_GEN = None
+
+
 def parse_companies(question):
+    global _GEN
+    if _GEN is None:
+        _GEN = _generic_patterns()
     q = question.lower()
-    return [t for t, pat in COMPANY_PATTERNS.items() if re.search(pat, q)]
+    return [t for t, pat in {**COMPANY_PATTERNS, **_GEN}.items() if re.search(pat, q)]
 
 
 def parse_periods(question):

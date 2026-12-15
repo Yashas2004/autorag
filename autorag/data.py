@@ -16,7 +16,9 @@ RAW = os.path.join(ROOT, "data", "raw")
 # First 4 companies alphabetically by ticker. ADSK and AON were the first run (2 companies);
 # BIDU and CINF were added afterwards with the method frozen.
 FIRST_COMPANIES = {"ADSK_US": "ADSK US", "AON": "AON"}
-COMPANIES = {**FIRST_COMPANIES, "BIDU_US": "BIDU US", "CINF": "CINF"}  # file ticker -> evidence stock_code
+FOUR_COMPANIES = {**FIRST_COMPANIES, "BIDU_US": "BIDU US", "CINF": "CINF"}
+# Companies 5-6, added after v1 results were seen: the fresh test for v2.
+COMPANIES = {**FOUR_COMPANIES, "CROX": "CROX", "DXC": "DXC"}  # file ticker -> evidence stock_code
 N_TUNE = 10
 SEED = 13
 
@@ -79,11 +81,12 @@ def load_questions():
         return [q for q in qs if q["evidence_list"] and {e["stock_code"] for e in q["evidence_list"]} <= codes]
     # Ids and the tune/test split of the first run (ADSK, AON) stay fixed; added questions are all test.
     first = only(set(FIRST_COMPANIES.values()))
-    added = [q for q in only(set(COMPANIES.values())) if not any(q is f for f in first)]
-    sel = first + added
+    added = [q for q in only(set(FOUR_COMPANIES.values())) if not any(q is f for f in first)]
+    fresh = [q for q in only(set(COMPANIES.values())) if not any(q is f for f in first + added)]
+    sel = first + added + fresh
     for i, q in enumerate(sel):
         q["qid"] = f"q{i:03d}"
-        q["batch"] = "first2" if i < len(first) else "added2"
+        q["batch"] = "first2" if i < len(first) else "added2" if i < len(first) + len(added) else "fresh2"
     ids = [q["qid"] for q in first]
     random.Random(SEED).shuffle(ids)
     tune = set(ids[:N_TUNE])

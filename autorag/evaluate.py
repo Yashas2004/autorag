@@ -78,8 +78,10 @@ def summarize(rows):
     by = defaultdict(list)
     for r in rows:
         by[(r["system"], r["split"], "all")].append(r)
-        if r["split"] == "test":  # held-out questions from the first 2 companies vs the 2 added later
+        if r["split"] == "test":  # held-out questions by company batch
             by[(r["system"], "test", f"all, {r.get('batch', 'first2')} companies")].append(r)
+            if r.get("batch") in ("first2", "added2"):  # the 72 questions v1 was tested on
+                by[(r["system"], "test", "all, v1's 72 (first2+added2)")].append(r)
         by[(r["system"], r["split"], r["question_type"])].append(r)
     for (s, split, qt), rs in sorted(by.items()):
         out[s][f"{split}/{qt}"] = agg(rs)
@@ -108,6 +110,7 @@ def main():
     ap.add_argument("--systems", default="baseline,graph")
     ap.add_argument("--no-cache", action="store_true")
     ap.add_argument("--split", default="all", choices=["all", "tune", "test"])
+    ap.add_argument("--tag", default="", help="suffix for result files, e.g. v2")
     a = ap.parse_args()
     if a.no_cache:
         os.environ["NO_CACHE"] = "1"
@@ -126,6 +129,11 @@ def main():
             g = graphrag.GraphRetriever(index)
             rows += run_system(s, g.retrieve, questions)
             g.close()
+        elif s == "graph_v2":
+            from . import graphrag_v2
+            g = graphrag_v2.GraphRetrieverV2(index)
+            rows += run_system(s, g.retrieve, questions)
+            g.close()
         elif s in ("graph_only", "text_only"):
             from . import graphrag
             g = graphrag.GraphRetriever(index, mode=s)
@@ -133,11 +141,11 @@ def main():
             g.close()
     os.makedirs(RESULTS, exist_ok=True)
     meta = {"when": time.strftime("%Y-%m-%d %H:%M"), "model": llm.MODEL, "no_cache": a.no_cache, "indexing": indexing}
-    gi = os.path.join(RESULTS, "graph_index.json")
+    gi = os.path.join(RESULTS, "graph_index_v2.json" if "graph_v2" in a.systems else "graph_index.json")
     if os.path.exists(gi):
         meta["graph_indexing"] = json.load(open(gi))
     summary = summarize(rows)
-    tag = "_nocache" if a.no_cache else ""
+    tag = ("_" + a.tag if a.tag else "") + ("_nocache" if a.no_cache else "")
     with open(os.path.join(RESULTS, f"answers{tag}.jsonl"), "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
