@@ -1,0 +1,116 @@
+{
+ "meta": {
+  "when": "2026-12-15 16:53",
+  "model": "llama3",
+  "judge_model": "llama3",
+  "no_cache": false,
+  "indexing": {
+   "text_index_s": 10.1,
+   "passages": 3246
+  },
+  "commit": "4954039",
+  "branch": "post-hackathon",
+  "dirty": false,
+  "graph_indexing": {
+   "seconds": 78.9,
+   "observations": 4026,
+   "llm_tokens": 0,
+   "cost_usd": 0.0,
+   "runs": [
+    {
+     "tickers": [
+      "ADSK_US",
+      "AON",
+      "BIDU_US",
+      "CINF",
+      "CROX",
+      "DXC",
+      "EOG",
+      "EPAM_US"
+     ],
+     "seconds": 78.9,
+     "transcripts": 160,
+     "observations": 4026
+    }
+   ]
+  }
+ },
+ "summary": {
+  "baseline": {
+   "tune/all": {
+    "n": 10,
+    "accuracy": 0.55,
+    "num_recall": 0.75,
+    "latency_s": 9.98,
+    "prompt_tokens": 2535,
+    "completion_tokens": 125,
+    "cost_usd": 0.0
+   },
+   "tune/multi-time query": {
+    "n": 4,
+    "accuracy": 0.5,
+    "num_recall": 0.667,
+    "latency_s": 13.12,
+    "prompt_tokens": 2730,
+    "completion_tokens": 143,
+    "cost_usd": 0.0
+   },
+   "tune/relative-time query": {
+    "n": 1,
+    "accuracy": 0.0,
+    "num_recall": 0.667,
+    "latency_s": 10.77,
+    "prompt_tokens": 2442,
+    "completion_tokens": 160,
+    "cost_usd": 0.0
+   },
+   "tune/single-time query|multi-keywords": {
+    "n": 5,
+    "accuracy": 0.7,
+    "num_recall": 0.817,
+    "latency_s": 7.31,
+    "prompt_tokens": 2397,
+    "completion_tokens": 103,
+    "cost_usd": 0.0
+   }
+  },
+  "graph_v3": {
+   "tune/all": {
+    "n": 10,
+    "accuracy": 0.7,
+    "num_recall": 0.722,
+    "latency_s": 11.62,
+    "prompt_tokens": 2559,
+    "completion_tokens": 115,
+    "cost_usd": 0.0
+   },
+   "tune/multi-time query": {
+    "n": 4,
+    "accuracy": 0.625,
+    "num_recall": 0.667,
+    "latency_s": 11.3,
+    "prompt_tokens": 2791,
+    "completion_tokens": 111,
+    "cost_usd": 0.0
+   },
+   "tune/relative-time query": {
+    "n": 1,
+    "accuracy": 0.0,
+    "num_recall": 0.667,
+    "latency_s": 10.8,
+    "prompt_tokens": 2442,
+    "completion_tokens": 160,
+    "cost_usd": 0.0
+   },
+   "tune/single-time query|multi-keywords": {
+    "n": 5,
+    "accuracy": 0.9,
+    "num_recall": 0.767,
+    "latency_s": 12.05,
+    "prompt_tokens": 2397,
+    "completion_tokens": 109,
+    "cost_usd": 0.0
+   }
+  }
+ }
+}
