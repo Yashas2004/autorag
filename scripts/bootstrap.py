@@ -22,7 +22,7 @@ for split in ("test", "tune"):
         boots = sorted(sum(g - b for g, b in (rng.choice(pairs) for _ in pairs)) / len(pairs) for _ in range(10000))
         lo, hi = boots[249], boots[9749]
         out.append(f"| {split} | {metric} | {len(pairs)} | {diff:+.3f} | [{lo:+.3f}, {hi:+.3f}] |")
-md = ("#### Paired bootstrap (graph − baseline), 10,000 resamples, seed 0\n\n| split | metric | n | mean diff | 95% CI |\n"
+md = ("#### Paired bootstrap (graph - baseline), 10,000 resamples, seed 0\n\n| split | metric | n | mean diff | 95% CI |\n"
       "|---|---|---|---|---|\n" + "\n".join(out) + "\n")
 open(os.path.join(ROOT, "results", "bootstrap.md"), "w", encoding="utf-8").write(md)
 print(md)
