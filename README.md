@@ -5,7 +5,7 @@
 **Result:** v1 (frozen) **lost** to the baseline on 4 companies. v2 **ties** on a clean test with 2 fresh companies: +0.012 accuracy, 95% CI −0.143 to +0.155. v2's numeric-recall gain on v1's questions (+0.108) is **weak evidence**, because v2 was designed after seeing v1 fail on those questions. We claim no win.
 
 - Live app (saved real runs, not live queries): https://autorag-hydradb.streamlit.app/
-- Demo video: LOOM_LINK_HERE
+- Demo video: https://www.loom.com/share/72e13821dd7e48e59a2ee2b2d3fffe19
 
 ## Results
 
