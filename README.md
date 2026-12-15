@@ -131,6 +131,12 @@ tuning question q001), because local llama3 is not perfectly deterministic even 
 time and cost. LLM calls are cached in `cache/llm.sqlite`; `eval-nocache` forces fresh calls. To refresh the hosted
 viewer, run `python scripts/export_app_data.py` after an eval and commit `results/`.
 
+## Deploy the viewer (Streamlit Community Cloud)
+
+1. Push this repo to a public GitHub repo.
+2. On share.streamlit.io: New app, pick the repo and branch `main`, main file `app/streamlit_app.py`.
+3. It installs `app/requirements.txt` (Streamlit only) and reads `results/app_data.json`. No secrets are needed.
+
 ## Failures
 
 <!-- failures:start -->
