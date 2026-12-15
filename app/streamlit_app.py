@@ -36,7 +36,7 @@ qs = d["questions"]
 c1, c2 = st.columns([1, 3])
 split = c1.radio("Split", ["test", "tune", "all"], horizontal=True)
 qs = [q for q in qs if split == "all" or q["split"] == split]
-labels = [f"{q['qid']} [{q['question_type']}] {q['question']}" for q in qs]
+labels = [f"{q['qid']} [{q['question_type']}{', added company' if q.get('batch') == 'added2' else ''}] {q['question']}" for q in qs]
 q = qs[c2.selectbox("Question", range(len(qs)), format_func=lambda i: labels[i])]
 
 st.markdown(f"**Question:** {q['question']}")

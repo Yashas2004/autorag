@@ -5,7 +5,7 @@ else
 PY := .venv/bin/python
 endif
 
-.PHONY: setup data hydradb index eval eval-nocache eval-tune ask smoke
+.PHONY: setup data hydradb index eval eval-nocache ablation ask smoke
 
 setup:
 	python -m venv .venv
@@ -32,6 +32,10 @@ eval:
 
 eval-nocache:
 	$(PY) -m autorag.evaluate --no-cache
+
+# Ablation (graph scope only, no text ranker or top-up). Last run in the 2-company setting (commit 5672af1).
+ablation:
+	$(PY) -m autorag.evaluate --systems baseline,graph,graph_only
 
 
 ask:

@@ -3,7 +3,7 @@ import os, sys, time, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from autorag.data import RAW
 BASE = "https://huggingface.co/datasets/austinmyc/ECT-QA/resolve/main"
-FILES = {"information_technology-ADSK_US", "financials-AON"}
+FILES = {"information_technology-ADSK_US", "financials-AON", "information_technology-BIDU_US", "financials-CINF"}
 
 def get(url, dst):
     if os.path.exists(dst) and os.path.getsize(dst) > 0:

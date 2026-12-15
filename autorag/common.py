@@ -5,7 +5,7 @@ import re
 from . import llm
 
 ALL_PERIODS = [f"{y}-q{q}" for y in range(2020, 2025) for q in range(1, 5)]
-COMPANY_PATTERNS = {"ADSK_US": r"autodesk|\badsk\b", "AON": r"\baon\b"}
+COMPANY_PATTERNS = {"ADSK_US": r"autodesk|\badsk\b", "AON": r"\baon\b", "BIDU_US": r"baidu|\bbidu\b", "CINF": r"cincinnati financial|\bcinf\b"}
 CONTEXT_PASSAGES = 12  # same context budget for both systems
 CONTEXT_WORDS = 2200
 

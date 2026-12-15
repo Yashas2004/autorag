@@ -1,8 +1,28 @@
 {
- "seconds": 559.8,
- "passages": 827,
- "observations": 1281,
+ "seconds": 1142.6,
+ "passages": 1525,
+ "observations": 1775,
  "llm_tokens": 0,
  "cost_usd": 0.0,
- "extractor": "rule-based via SelfGraph insert.text(facts=...)"
+ "extractor": "rule-based via SelfGraph insert.text(facts=...)",
+ "runs": [
+  {
+   "seconds": 559.8,
+   "passages": 827,
+   "observations": 1281,
+   "tickers": [
+    "ADSK_US",
+    "AON"
+   ]
+  },
+  {
+   "tickers": [
+    "BIDU_US",
+    "CINF"
+   ],
+   "seconds": 582.8,
+   "passages": 698,
+   "observations": 494
+  }
+ ]
 }

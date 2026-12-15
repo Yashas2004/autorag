@@ -51,7 +51,7 @@ def run_system(name, retrieve_fn, questions):
         res = answer(q["question"], passages)
         score, jr = judge(q["question"], q["answer"], res["text"])
         rows.append({
-            "qid": q["qid"], "split": q["split"], "question_type": q["question_type"], "system": name,
+            "qid": q["qid"], "split": q["split"], "batch": q["batch"], "question_type": q["question_type"], "system": name,
             "question": q["question"], "gold": q["answer"], "pred": res["text"],
             "judge": score, "num_recall": num_recall(q["answer"], res["text"]),
             "retrieval_s": round(t_ret, 3), "llm_s": round(res["latency_s"], 3), "cached": res["cached"],
@@ -78,6 +78,8 @@ def summarize(rows):
     by = defaultdict(list)
     for r in rows:
         by[(r["system"], r["split"], "all")].append(r)
+        if r["split"] == "test":  # held-out questions from the first 2 companies vs the 2 added later
+            by[(r["system"], "test", f"all, {r.get('batch', 'first2')} companies")].append(r)
         by[(r["system"], r["split"], r["question_type"])].append(r)
     for (s, split, qt), rs in sorted(by.items()):
         out[s][f"{split}/{qt}"] = agg(rs)
@@ -103,7 +105,7 @@ def to_markdown(summary, meta):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--systems", default="baseline,graph,graph_only")
+    ap.add_argument("--systems", default="baseline,graph")
     ap.add_argument("--no-cache", action="store_true")
     ap.add_argument("--split", default="all", choices=["all", "tune", "test"])
     a = ap.parse_args()

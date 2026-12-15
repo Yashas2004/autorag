@@ -13,8 +13,10 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "data", "raw")
 
-# First 2 companies alphabetically by ticker (scope cut from 4 to 2 for time).
-COMPANIES = {"ADSK_US": "ADSK US", "AON": "AON"}  # file ticker -> evidence stock_code
+# First 4 companies alphabetically by ticker. ADSK and AON were the first run (2 companies);
+# BIDU and CINF were added afterwards with the method frozen.
+FIRST_COMPANIES = {"ADSK_US": "ADSK US", "AON": "AON"}
+COMPANIES = {**FIRST_COMPANIES, "BIDU_US": "BIDU US", "CINF": "CINF"}  # file ticker -> evidence stock_code
 N_TUNE = 10
 SEED = 13
 
@@ -73,11 +75,16 @@ def load_questions():
     qs = []
     for name in ("local_questions_old", "local_questions_new"):
         qs += json.load(open(os.path.join(RAW, "questions", name + ".json"), encoding="utf-8"))
-    codes = set(COMPANIES.values())
-    sel = [q for q in qs if q["evidence_list"] and {e["stock_code"] for e in q["evidence_list"]} <= codes]
+    def only(codes):
+        return [q for q in qs if q["evidence_list"] and {e["stock_code"] for e in q["evidence_list"]} <= codes]
+    # Ids and the tune/test split of the first run (ADSK, AON) stay fixed; added questions are all test.
+    first = only(set(FIRST_COMPANIES.values()))
+    added = [q for q in only(set(COMPANIES.values())) if not any(q is f for f in first)]
+    sel = first + added
     for i, q in enumerate(sel):
         q["qid"] = f"q{i:03d}"
-    ids = [q["qid"] for q in sel]
+        q["batch"] = "first2" if i < len(first) else "added2"
+    ids = [q["qid"] for q in first]
     random.Random(SEED).shuffle(ids)
     tune = set(ids[:N_TUNE])
     for q in sel:

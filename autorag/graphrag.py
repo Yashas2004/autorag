@@ -107,8 +107,8 @@ def _store():
     return HydraDBStore(BOLT, auth=("neo4j", hydra.token()))
 
 
-async def build(concurrency=8):
-    passages = load_passages()
+async def build(concurrency=8, tickers=None):
+    passages = [p for p in load_passages() if not tickers or p["ticker"] in tickers]
     t = time.time()
     n_obs = 0
     sem = asyncio.Semaphore(concurrency)
@@ -125,10 +125,18 @@ async def build(concurrency=8):
             await asyncio.gather(*(one(p) for p in passages[i:i + 50]))
             done += len(passages[i:i + 50])
             print(f"indexed {done}/{len(passages)} passages, {n_obs} observations, {time.time() - t:.0f}s", flush=True)
-    meta = {"seconds": round(time.time() - t, 1), "passages": len(passages), "observations": n_obs,
-            "llm_tokens": 0, "cost_usd": 0.0, "extractor": "rule-based via SelfGraph insert.text(facts=...)"}
+    run = {"tickers": sorted({p["ticker"] for p in passages}), "seconds": round(time.time() - t, 1),
+           "passages": len(passages), "observations": n_obs}
+    path = os.path.join(ROOT, "results", "graph_index.json")
+    old = json.load(open(path)) if os.path.exists(path) and tickers else {}
+    runs = old.get("runs") or ([{k: old[k] for k in ("seconds", "passages", "observations")} | {"tickers": ["ADSK_US", "AON"]}]
+                              if old.get("seconds") else [])
+    runs = [r for r in runs if not set(r["tickers"]) & set(run["tickers"])] + [run]
+    meta = {"seconds": round(sum(r["seconds"] for r in runs), 1), "passages": sum(r["passages"] for r in runs),
+            "observations": sum(r["observations"] for r in runs), "llm_tokens": 0, "cost_usd": 0.0,
+            "extractor": "rule-based via SelfGraph insert.text(facts=...)", "runs": runs}
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
-    json.dump(meta, open(os.path.join(ROOT, "results", "graph_index.json"), "w"), indent=1)
+    json.dump(meta, open(path, "w"), indent=1)
     print(meta)
 
 
@@ -222,5 +230,7 @@ class GraphRetriever:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--build", action="store_true")
-    if ap.parse_args().build:
-        asyncio.run(build())
+    ap.add_argument("--tickers", default="", help="comma-separated; index only these (incremental)")
+    a = ap.parse_args()
+    if a.build:
+        asyncio.run(build(tickers=set(filter(None, a.tickers.split(",")))))

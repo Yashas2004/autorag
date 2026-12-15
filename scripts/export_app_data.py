@@ -21,7 +21,7 @@ def main(answers="answers.jsonl"):
     qs = {}
     for r in rows:
         q = qs.setdefault(r["qid"], {"qid": r["qid"], "question": r["question"], "gold": r["gold"],
-                                     "split": r["split"], "question_type": r["question_type"], "systems": {}})
+                                     "split": r["split"], "batch": r.get("batch", "first2"), "question_type": r["question_type"], "systems": {}})
         q["systems"][r["system"]] = {
             "answer": r["pred"], "judge": r["judge"], "num_recall": r["num_recall"],
             "latency_s": round(r["retrieval_s"] + r["llm_s"], 2), "trace": r["trace"],
