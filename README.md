@@ -121,6 +121,28 @@ viewer, run `python scripts/export_app_data.py` after an eval and commit `result
 ## Failures
 
 <!-- failures:start -->
+Five graph-system failures from the saved run (`results/answers.jsonl`), each traced to its cause:
+
+1. **q005 (test), answer-model misread.** "Highest subscription revenue growth, 2021-Q4 to 2022-Q3." The graph put
+   `ADSK_US-2021-q4#6` ("subscription revenue growing by 22%") in context, but llama3 picked 2022-Q3 (21%) as the
+   highest. Retrieval was right; the 8B model's comparison was wrong.
+2. **q007 (test), answer-model misread.** "Total deferred revenue each quarter, 2022 Q3 to 2023 Q2." The 2023-Q1
+   passage ("Total deferred revenue grew 12% to $3.7 billion") was in context, yet the answer says "no passage
+   available for Q1 2023".
+3. **q026 (test), period mis-attribution.** The answer quotes the right passage, labelled 2023-Q4 ("Billings increased
+   28% to $2.1 billion"), but names 2024-Q2 as the quarter. Showing the passage labels and the graph path makes this
+   visible to the analyst.
+4. **q017 (test), qualitative ranges.** Net revenue retention is reported as a range ("110% to 120%", later "100% to
+   110%"), not a number. The graph scope held NRR passages, but the model said none mentioned NRR and did not compare
+   the ranges.
+5. **q011 (test), quarter vs full year.** Asked for Q4 2022 share repurchases ($675M), the answer gives the full-year
+   figure ($3.2B), which appears in the same in-scope passage. The schema stores the call's period, not whether a
+   figure covers the quarter or the year. A `scope: quarter|full_year` property on observations would fix this.
+6. **q027 (tune), unresolvable question.** "During the specified period" has no period, so the parser scopes to all
+   quarters and both systems fail.
+
+Pattern: the remaining errors in the graph system are mostly answer-model errors (8B local model) on comparisons
+across quarters, not retrieval misses. A stronger answer model is the obvious next test (`LLM_PROVIDER=openai`).
 <!-- failures:end -->
 
 ## Limits

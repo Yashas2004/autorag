@@ -1,7 +1,7 @@
 """One LLM for both systems and the judge, with an on-disk cache.
 
 LLM_PROVIDER=ollama (default, local llama3, $0) or openai (gpt-4o-mini, key from .env).
-NO_CACHE=1 bypasses cache reads (results are still written).
+NO_CACHE=1 bypasses the cache entirely (no reads, no writes).
 """
 import hashlib
 import json
@@ -86,7 +86,8 @@ def chat(prompt, system="", max_tokens=300):
                "prompt_tokens": d.get("prompt_eval_count", 0), "completion_tokens": d.get("eval_count", 0)}
     out["latency_s"] = time.time() - t
     out["cost_usd"] = cost_usd(out["prompt_tokens"], out["completion_tokens"])
-    db.execute("INSERT OR REPLACE INTO c VALUES (?,?)", (key, json.dumps(out)))
-    db.commit()
+    if os.environ.get("NO_CACHE") != "1":  # a no-cache run never overwrites the cached run
+        db.execute("INSERT OR REPLACE INTO c VALUES (?,?)", (key, json.dumps(out)))
+        db.commit()
     out["cached"] = False
     return out
