@@ -5,7 +5,7 @@ else
 PY := .venv/bin/python
 endif
 
-.PHONY: setup data hydradb index index-v2 eval eval-v2 eval-nocache ablation ask smoke
+.PHONY: setup data hydradb index index-v2 eval eval-v1 eval-nocache ablation ask smoke
 
 setup:
 	python -m venv .venv
@@ -23,21 +23,22 @@ smoke:
 index:
 	$(PY) -m autorag.graphrag --build
 
-# Reruns every reported number: answers, scores, latency, tokens, bootstrap CI, viewer data, README tables.
-eval:
+# v1 target (frozen method). To reproduce v1's saved numbers exactly, use commit 6fd1228.
+eval-v1:
 	$(PY) -m autorag.evaluate
 	$(PY) scripts/bootstrap.py
 	$(PY) scripts/export_app_data.py
 	$(PY) scripts/update_readme.py
 
 eval-nocache:
-	$(PY) -m autorag.evaluate --no-cache
+	$(PY) -m autorag.evaluate --systems baseline,graph_v2 --tag v2 --no-cache
 
-# v2 (graph-derived vocabulary + baseline text fallback), 6 companies. Reruns every v2 number.
-eval-v2:
+# Main eval: v2 + baseline, 6 companies. Reruns every headline number, CIs, app data and README tables.
+eval:
 	$(PY) -m autorag.evaluate --systems baseline,graph_v2 --tag v2
 	$(PY) scripts/bootstrap.py answers_v2.jsonl graph_v2 bootstrap_v2.md
 	$(PY) scripts/export_app_data.py answers_v2.jsonl app_data_v2.json v2
+	$(PY) scripts/headline.py
 	$(PY) scripts/update_readme.py
 
 index-v2:

@@ -1,6 +1,8 @@
 """One LLM for both systems and the judge, with an on-disk cache.
 
-LLM_PROVIDER=ollama (default, local llama3, $0) or openai (gpt-4o-mini, key from .env).
+LLM_PROVIDER=ollama (default, local llama3, $0) or openai (any OpenAI-compatible API).
+For openai: LLM_MODEL (default gpt-4o-mini), LLM_BASE_URL (default https://api.openai.com/v1),
+LLM_API_KEY (falls back to OPENAI_API_KEY). Read from the environment or .env.
 NO_CACHE=1 bypasses the cache entirely (no reads, no writes).
 """
 import hashlib
@@ -76,8 +78,9 @@ def chat(prompt, system="", max_tokens=300):
             return out
     t = time.time()
     if PROVIDER == "openai":
-        d = _post("https://api.openai.com/v1/chat/completions", payload,
-                  {"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"]})
+        base = os.environ.get("LLM_BASE_URL", "https://api.openai.com/v1").rstrip("/")
+        key = os.environ.get("LLM_API_KEY") or os.environ["OPENAI_API_KEY"]
+        d = _post(f"{base}/chat/completions", payload, {"Authorization": "Bearer " + key})
         out = {"text": d["choices"][0]["message"]["content"].strip(),
                "prompt_tokens": d["usage"]["prompt_tokens"], "completion_tokens": d["usage"]["completion_tokens"]}
     else:
