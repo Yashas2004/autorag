@@ -1,0 +1,153 @@
+"""Run both systems on the in-scope questions and score them.
+
+Usage: python -m autorag.evaluate [--systems baseline,graph] [--no-cache]
+Gold answers are used only here, for scoring, after the answer is produced.
+"""
+import argparse
+import json
+import os
+import re
+import statistics
+import time
+from collections import defaultdict
+
+from . import llm
+from .common import answer
+from .data import ROOT, load_passages, load_questions
+
+RESULTS = os.path.join(ROOT, "results")
+
+JUDGE_SYSTEM = ("You grade answers to financial questions against a reference answer. "
+                "Reply with exactly one word: CORRECT if the candidate states the same key facts and "
+                "conclusion as the reference (minor wording or rounding differences are fine), PARTIAL if it "
+                "gets some but not all of the key facts, WRONG otherwise.")
+
+_num = re.compile(r"\d+(?:\.\d+)?")
+
+
+def numbers(s):
+    return {n.rstrip("0").rstrip(".") if "." in n else n for n in _num.findall(s.replace(",", ""))}
+
+
+def judge(question, gold, pred):
+    r = llm.chat(f"Question: {question}\nReference answer: {gold}\nCandidate answer: {pred}\nGrade:",
+                 system=JUDGE_SYSTEM, max_tokens=5)
+    w = r["text"].strip().upper()
+    score = 1.0 if w.startswith("CORRECT") else 0.5 if w.startswith("PARTIAL") else 0.0
+    return score, r
+
+
+def num_recall(gold, pred):
+    g = numbers(gold) - {"2020", "2021", "2022", "2023", "2024", "1", "2", "3", "4"}
+    return None if not g else len(g & numbers(pred)) / len(g)
+
+
+def run_system(name, retrieve_fn, questions):
+    rows = []
+    for q in questions:
+        t0 = time.time()
+        passages, trace = retrieve_fn(q["question"])
+        t_ret = time.time() - t0
+        res = answer(q["question"], passages)
+        score, jr = judge(q["question"], q["answer"], res["text"])
+        rows.append({
+            "qid": q["qid"], "split": q["split"], "question_type": q["question_type"], "system": name,
+            "question": q["question"], "gold": q["answer"], "pred": res["text"],
+            "judge": score, "num_recall": num_recall(q["answer"], res["text"]),
+            "retrieval_s": round(t_ret, 3), "llm_s": round(res["latency_s"], 3), "cached": res["cached"],
+            "latency_s": round(t_ret + (0 if res["cached"] else res["latency_s"]), 3),
+            "prompt_tokens": res["prompt_tokens"], "completion_tokens": res["completion_tokens"],
+            "judge_tokens": jr["prompt_tokens"] + jr["completion_tokens"], "cost_usd": res["cost_usd"],
+            "n_passages": res["n_passages"], "sources": [p["pid"] for p in passages[:res["n_passages"]]],
+            "trace": trace,
+        })
+        print(f"{name} {q['qid']} judge={score} nr={rows[-1]['num_recall']} {rows[-1]['latency_s']}s", flush=True)
+    return rows
+
+
+def summarize(rows):
+    def agg(rs):
+        nr = [r["num_recall"] for r in rs if r["num_recall"] is not None]
+        return {"n": len(rs), "accuracy": round(statistics.mean(r["judge"] for r in rs), 3),
+                "num_recall": round(statistics.mean(nr), 3) if nr else None,
+                "latency_s": round(statistics.mean(r["retrieval_s"] + r["llm_s"] for r in rs), 2),
+                "prompt_tokens": round(statistics.mean(r["prompt_tokens"] for r in rs)),
+                "completion_tokens": round(statistics.mean(r["completion_tokens"] for r in rs)),
+                "cost_usd": round(statistics.mean(r["cost_usd"] for r in rs), 6)}
+    out = defaultdict(dict)
+    by = defaultdict(list)
+    for r in rows:
+        by[(r["system"], r["split"], "all")].append(r)
+        by[(r["system"], r["split"], r["question_type"])].append(r)
+    for (s, split, qt), rs in sorted(by.items()):
+        out[s][f"{split}/{qt}"] = agg(rs)
+    return out
+
+
+def to_markdown(summary, meta):
+    lines = [f"# Results ({meta['when']}, model `{meta['model']}`, cache {'off' if meta['no_cache'] else 'on'})", "",
+             "Accuracy = mean LLM-judge score (CORRECT=1, PARTIAL=0.5). num_recall = share of gold numbers in the answer.",
+             "Latency = retrieval + answer generation per question (seconds, uncached timing). Cost per question in summary.json (local model = $0).", ""]
+    keys = sorted({k for s in summary.values() for k in s}, key=lambda k: (k.split("/")[0] != "test", k.split("/")[1] != "all", k))
+    lines.append("| split / type | " + " | ".join(f"{s} acc | {s} num_recall | {s} latency s | {s} prompt tok" for s in summary) + " | n |")
+    lines.append("|---" * (1 + 4 * len(summary) + 1) + "|")
+    for k in keys:
+        cells, n = [], ""
+        for s in summary:
+            a = summary[s].get(k)
+            cells += [str(a["accuracy"]), str(a["num_recall"]), str(a["latency_s"]), str(a["prompt_tokens"])] if a else ["-"] * 4
+            n = a["n"] if a else n
+        lines.append(f"| {k} | " + " | ".join(cells) + f" | {n} |")
+    return "\n".join(lines) + "\n"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--systems", default="baseline,graph")
+    ap.add_argument("--no-cache", action="store_true")
+    ap.add_argument("--split", default="all", choices=["all", "tune", "test"])
+    a = ap.parse_args()
+    if a.no_cache:
+        os.environ["NO_CACHE"] = "1"
+    questions = [q for q in load_questions() if a.split == "all" or q["split"] == a.split]
+    from .textsearch import TextIndex
+    t = time.time()
+    index = TextIndex(load_passages())
+    indexing = {"text_index_s": round(time.time() - t, 1), "passages": len(index.passages)}
+    rows = []
+    for s in a.systems.split(","):
+        if s == "baseline":
+            from . import baseline
+            rows += run_system(s, lambda q: baseline.retrieve(index, q), questions)
+        elif s == "graph":
+            from . import graphrag
+            g = graphrag.GraphRetriever(index)
+            rows += run_system(s, g.retrieve, questions)
+            g.close()
+        elif s in ("graph_only", "text_only"):
+            from . import graphrag
+            g = graphrag.GraphRetriever(index, mode=s)
+            rows += run_system(s, g.retrieve, questions)
+            g.close()
+    os.makedirs(RESULTS, exist_ok=True)
+    meta = {"when": time.strftime("%Y-%m-%d %H:%M"), "model": llm.MODEL, "no_cache": a.no_cache, "indexing": indexing}
+    gi = os.path.join(RESULTS, "graph_index.json")
+    if os.path.exists(gi):
+        meta["graph_indexing"] = json.load(open(gi))
+    summary = summarize(rows)
+    tag = "_nocache" if a.no_cache else ""
+    with open(os.path.join(RESULTS, f"answers{tag}.jsonl"), "w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    json.dump({"meta": meta, "summary": summary}, open(os.path.join(RESULTS, f"summary{tag}.json"), "w"), indent=1)
+    md = to_markdown(summary, meta)
+    md += f"\nIndexing: text index (BM25 + embeddings) {indexing['text_index_s']}s over {indexing['passages']} passages, $0.\n"
+    if "graph_indexing" in meta:
+        gm = meta["graph_indexing"]
+        md += f"Graph index (SelfGraph -> HydraDB): {gm.get('seconds')}s, {gm.get('observations')} observations, LLM tokens {gm.get('llm_tokens', 0)}, $0.\n"
+    open(os.path.join(RESULTS, f"summary{tag}.md"), "w", encoding="utf-8").write(md)
+    print(md)
+
+
+if __name__ == "__main__":
+    main()
