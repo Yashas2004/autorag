@@ -1,0 +1,83 @@
+{
+ "_note": "Manual reading by the AI coding assistant on branch post-hackathon, not gold labels.",
+ "information_technology-EPAM_US-2021-q4#20|range|$10.43": {
+  "guidance": true,
+  "why": "EPS range 'we expect ... for the full year'"
+ },
+ "information_technology-EPAM_US-2022-q4#24|weighted average share count|59.5 million": {
+  "guidance": true,
+  "why": "'We expect' share count"
+ },
+ "consumer_discretionary-CROX-2023-q2#22|resulting in full-year revenues|$4 billion": {
+  "guidance": true,
+  "why": "full-year revenue outlook"
+ },
+ "information_technology-DXC-2022-q3#20|expect a tax rate|26%": {
+  "guidance": true,
+  "why": "'For Q4, we expect' tax rate"
+ },
+ "information_technology-EPAM_US-2024-q3#23|revenue|4.3%": {
+  "guidance": true,
+  "why": "'we expect Q4 revenue to increase'"
+ },
+ "information_technology-EPAM_US-2024-q1#20|range|$2.21": {
+  "guidance": true,
+  "why": "non-GAAP EPS range for the quarter; 'we expect' governs both clauses joined by ', and'"
+ },
+ "information_technology-EPAM_US-2022-q3#23|range|16%": {
+  "guidance": true,
+  "why": "Q4 operating-income range 'we expect'"
+ },
+ "information_technology-DXC-2024-q4#2|non-gaap eps|$0.97": {
+  "guidance": false,
+  "why": "actual result; 'guidance' only names the comparison"
+ },
+ "information_technology-EPAM_US-2024-q1#18|range|15%": {
+  "guidance": true,
+  "why": "'We expect ... will now be in the range'"
+ },
+ "information_technology-EPAM_US-2021-q2#17|range|$7.70": {
+  "guidance": true,
+  "why": "full-year EPS outlook"
+ },
+ "information_technology-DXC-2020-q3#14|non-gaap tax rate|29.9%": {
+  "guidance": false,
+  "why": "actual tax rate in the quarter; expectations are the comparison"
+ },
+ "information_technology-EPAM_US-2024-q3#22|have a positive impact|0.2%": {
+  "guidance": true,
+  "why": "'is expected to have'"
+ },
+ "financials-AON-2024-q1#4|additional free cash flow|$300 million": {
+  "guidance": true,
+  "why": "'we now expect ... free cash flow'"
+ },
+ "information_technology-DXC-2024-q1#21|free cash flow|$800 million": {
+  "guidance": true,
+  "why": "free cash flow outlook lowered from previous guidance; item in a guidance list"
+ },
+ "financials-AON-2024-q1#10|revenue and cost synergies|$235 million": {
+  "guidance": true,
+  "why": "'maintained guidance for ... synergies'"
+ },
+ "consumer_discretionary-CROX-2024-q4#23|revenue growth|1.5%": {
+  "guidance": true,
+  "why": "'we expect ... revenue growth'"
+ },
+ "information_technology-DXC-2022-q2#22|revised guidance range|$16.4 billion": {
+  "guidance": true,
+  "why": "revised guidance range"
+ },
+ "financials-AON-2024-q4#21|expected tax rate|19.5%": {
+  "guidance": true,
+  "why": "'expected tax rate' in guidance"
+ },
+ "information_technology-DXC-2024-q4#19|margins in the range|5.5%": {
+  "guidance": true,
+  "why": "'We anticipate ... margins in the range'"
+ },
+ "consumer_discretionary-CROX-2024-q4#23|range|$2.38": {
+  "guidance": true,
+  "why": "'is expected to be in the range'"
+ }
+}

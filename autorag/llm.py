@@ -4,6 +4,7 @@ LLM_PROVIDER=ollama (default, local llama3, $0) or openai (any OpenAI-compatible
 For openai: LLM_MODEL (default gpt-4o-mini), LLM_BASE_URL (default https://api.openai.com/v1),
 LLM_API_KEY (falls back to OPENAI_API_KEY). Read from the environment or .env.
 NO_CACHE=1 bypasses the cache entirely (no reads, no writes).
+Judge: JUDGE_PROVIDER / JUDGE_MODEL (default: same as the answer model) so the grader can be a different model.
 """
 import hashlib
 import json
@@ -28,14 +29,18 @@ def _load_env():
 _load_env()
 PROVIDER = os.environ.get("LLM_PROVIDER", "ollama")
 MODEL = os.environ.get("LLM_MODEL", "gpt-4o-mini" if PROVIDER == "openai" else "llama3")
+JUDGE_PROVIDER = os.environ.get("JUDGE_PROVIDER", PROVIDER)
+JUDGE_MODEL = os.environ.get("JUDGE_MODEL", MODEL if JUDGE_PROVIDER == PROVIDER else
+                             ("gpt-4o-mini" if JUDGE_PROVIDER == "openai" else "llama3"))
 OLLAMA = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434")
 # USD per 1M tokens (input, output). Local models cost $0.
 PRICES = {"gpt-4o-mini": (0.15, 0.60)}
 _db = None
 
 
-def cost_usd(prompt_tokens, completion_tokens):
-    pi, po = PRICES.get(MODEL, (0.0, 0.0)) if PROVIDER == "openai" else (0.0, 0.0)
+def cost_usd(prompt_tokens, completion_tokens, provider=None, model=None):
+    provider, model = provider or PROVIDER, model or MODEL
+    pi, po = PRICES.get(model, (0.0, 0.0)) if provider == "openai" else (0.0, 0.0)
     return (prompt_tokens * pi + completion_tokens * po) / 1e6
 
 
@@ -60,8 +65,9 @@ def _post(url, body, headers):
             raise RuntimeError(f"LLM HTTP {e.code}") from None
 
 
-def chat(prompt, system="", max_tokens=300):
+def chat(prompt, system="", max_tokens=300, provider=None, model=None):
     """Return dict(text, prompt_tokens, completion_tokens, latency_s, cost_usd, cached)."""
+    PROVIDER, MODEL = provider or globals()["PROVIDER"], model or globals()["MODEL"]
     messages = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]
     if PROVIDER == "openai":
         payload = {"model": MODEL, "temperature": 0, "seed": 0, "max_tokens": max_tokens, "messages": messages}
@@ -88,9 +94,13 @@ def chat(prompt, system="", max_tokens=300):
         out = {"text": d["message"]["content"].strip(),
                "prompt_tokens": d.get("prompt_eval_count", 0), "completion_tokens": d.get("eval_count", 0)}
     out["latency_s"] = time.time() - t
-    out["cost_usd"] = cost_usd(out["prompt_tokens"], out["completion_tokens"])
+    out["cost_usd"] = cost_usd(out["prompt_tokens"], out["completion_tokens"], PROVIDER, MODEL)
     if os.environ.get("NO_CACHE") != "1":  # a no-cache run never overwrites the cached run
         db.execute("INSERT OR REPLACE INTO c VALUES (?,?)", (key, json.dumps(out)))
         db.commit()
     out["cached"] = False
     return out
+
+
+def judge_chat(prompt, system="", max_tokens=5):
+    return chat(prompt, system=system, max_tokens=max_tokens, provider=JUDGE_PROVIDER, model=JUDGE_MODEL)

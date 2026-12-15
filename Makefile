@@ -51,3 +51,17 @@ ablation:
 
 ask:
 	$(PY) -m autorag.ask "$(Q)"
+
+# --- branch post-hackathon: v3 (four generic fixes), holdout EOG + EPAM. Outputs go to results/post/. ---
+index-v3:
+	$(PY) -m autorag.graphrag_v3 --build
+
+eval-v3:
+	$(PY) -m autorag.evaluate --systems baseline,graph_v2,graph_v3 --split test --tag v3 --outdir post
+	$(PY) scripts/post_report.py
+
+eval-v3-tune:
+	$(PY) -m autorag.evaluate --systems baseline,graph_v3 --split tune --tag v3tune --outdir post
+
+guidance-check:
+	$(PY) scripts/guidance_check.py

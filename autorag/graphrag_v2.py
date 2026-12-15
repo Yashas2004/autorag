@@ -73,7 +73,7 @@ def facts_for_doc(doc, passages):
     return {"entities": ents, "relations": rels}, n
 
 
-async def build(concurrency=8, tickers=None):
+async def build(concurrency=8, tickers=None, out="graph_index_v2.json"):
     docs = [d for d in load_transcripts() if not tickers or d["ticker"] in tickers]
     by_doc = {}
     for p in load_passages():
@@ -93,7 +93,7 @@ async def build(concurrency=8, tickers=None):
         await asyncio.gather(*(one(d) for d in docs))
     run = {"tickers": sorted({d["ticker"] for d in docs}), "seconds": round(time.time() - t, 1), "transcripts": len(docs),
            "observations": n_obs}
-    path = os.path.join(ROOT, "results", "graph_index_v2.json")
+    path = os.path.join(ROOT, "results", out)
     runs = json.load(open(path))["runs"] if os.path.exists(path) else []
     runs = [r for r in runs if not set(r["tickers"]) & set(run["tickers"])] + [run]
     meta = {"seconds": round(sum(r["seconds"] for r in runs), 1), "observations": sum(r["observations"] for r in runs),
@@ -193,6 +193,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--build", action="store_true")
     ap.add_argument("--tickers", default="")
+    ap.add_argument("--out", default="graph_index_v2.json", help="index-run file under results/ (method unchanged)")
     a = ap.parse_args()
     if a.build:
-        asyncio.run(build(tickers=set(filter(None, a.tickers.split(",")))))
+        asyncio.run(build(tickers=set(filter(None, a.tickers.split(","))), out=a.out))

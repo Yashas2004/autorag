@@ -3,7 +3,8 @@ import os, sys, time, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from autorag.data import RAW
 BASE = "https://huggingface.co/datasets/austinmyc/ECT-QA/resolve/main"
-FILES = {"information_technology-ADSK_US", "financials-AON", "information_technology-BIDU_US", "financials-CINF", "consumer_discretionary-CROX", "information_technology-DXC"}
+FILES = {"information_technology-ADSK_US", "financials-AON", "information_technology-BIDU_US", "financials-CINF", "consumer_discretionary-CROX", "information_technology-DXC",
+         "energy-EOG", "information_technology-EPAM_US"}  # last 2: post-hackathon holdout
 
 def get(url, dst):
     if os.path.exists(dst) and os.path.getsize(dst) > 0:

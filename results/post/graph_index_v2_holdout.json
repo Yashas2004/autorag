@@ -1,0 +1,17 @@
+{
+ "seconds": 24.4,
+ "observations": 1005,
+ "llm_tokens": 0,
+ "cost_usd": 0.0,
+ "runs": [
+  {
+   "tickers": [
+    "EOG",
+    "EPAM_US"
+   ],
+   "seconds": 24.4,
+   "transcripts": 40,
+   "observations": 1005
+  }
+ ]
+}

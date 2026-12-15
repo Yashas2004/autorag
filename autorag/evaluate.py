@@ -8,6 +8,7 @@ import json
 import os
 import re
 import statistics
+import subprocess
 import time
 from collections import defaultdict
 
@@ -30,8 +31,8 @@ def numbers(s):
 
 
 def judge(question, gold, pred):
-    r = llm.chat(f"Question: {question}\nReference answer: {gold}\nCandidate answer: {pred}\nGrade:",
-                 system=JUDGE_SYSTEM, max_tokens=5)
+    r = llm.judge_chat(f"Question: {question}\nReference answer: {gold}\nCandidate answer: {pred}\nGrade:",
+                       system=JUDGE_SYSTEM, max_tokens=5)
     w = r["text"].strip().upper()
     score = 1.0 if w.startswith("CORRECT") else 0.5 if w.startswith("PARTIAL") else 0.0
     return score, r
@@ -49,6 +50,8 @@ def run_system(name, retrieve_fn, questions):
         passages, trace = retrieve_fn(q["question"])
         t_ret = time.time() - t0
         res = answer(q["question"], passages)
+        if trace.get("answer_note"):  # v3: say which quarters had no structured evidence (not an LLM output)
+            res["text"] += "\n\n" + trace["answer_note"]
         score, jr = judge(q["question"], q["answer"], res["text"])
         rows.append({
             "qid": q["qid"], "split": q["split"], "batch": q["batch"], "question_type": q["question_type"], "system": name,
@@ -89,7 +92,8 @@ def summarize(rows):
 
 
 def to_markdown(summary, meta):
-    lines = [f"# Results ({meta['when']}, model `{meta['model']}`, cache {'off' if meta['no_cache'] else 'on'})", "",
+    lines = [f"# Results ({meta['when']}, model `{meta['model']}`, judge `{meta.get('judge_model', meta['model'])}`, "
+             f"cache {'off' if meta['no_cache'] else 'on'}, commit {meta.get('commit', '?')}{' +uncommitted changes' if meta.get('dirty') else ''})", "",
              "Accuracy = mean LLM-judge score (CORRECT=1, PARTIAL=0.5). num_recall = share of gold numbers in the answer.",
              "Latency = retrieval + answer generation per question (seconds, uncached timing). Cost per question in summary.json (local model = $0).", ""]
     keys = sorted({k for s in summary.values() for k in s}, key=lambda k: (k.split("/")[0] != "test", k.split("/")[1] != "all", k))
@@ -111,10 +115,14 @@ def main():
     ap.add_argument("--no-cache", action="store_true")
     ap.add_argument("--split", default="all", choices=["all", "tune", "test"])
     ap.add_argument("--tag", default="", help="suffix for result files, e.g. v2")
+    ap.add_argument("--outdir", default="", help="subfolder of results/, e.g. post")
+    ap.add_argument("--batches", default="", help="comma-separated batches to run, e.g. fresh2,holdout2")
     a = ap.parse_args()
     if a.no_cache:
         os.environ["NO_CACHE"] = "1"
-    questions = [q for q in load_questions() if a.split == "all" or q["split"] == a.split]
+    questions = [q for q in load_questions() if (a.split == "all" or q["split"] == a.split)
+                 and (not a.batches or q["batch"] in a.batches.split(","))]
+    out_dir = os.path.join(RESULTS, a.outdir)
     from .textsearch import TextIndex
     t = time.time()
     index = TextIndex(load_passages())
@@ -134,28 +142,37 @@ def main():
             g = graphrag_v2.GraphRetrieverV2(index)
             rows += run_system(s, g.retrieve, questions)
             g.close()
+        elif s == "graph_v3":
+            from . import graphrag_v3
+            g = graphrag_v3.GraphRetrieverV3(index)
+            rows += run_system(s, g.retrieve, questions)
+            g.close()
         elif s in ("graph_only", "text_only"):
             from . import graphrag
             g = graphrag.GraphRetriever(index, mode=s)
             rows += run_system(s, g.retrieve, questions)
             g.close()
-    os.makedirs(RESULTS, exist_ok=True)
-    meta = {"when": time.strftime("%Y-%m-%d %H:%M"), "model": llm.MODEL, "no_cache": a.no_cache, "indexing": indexing}
-    gi = os.path.join(RESULTS, "graph_index_v2.json" if "graph_v2" in a.systems else "graph_index.json")
+    os.makedirs(out_dir, exist_ok=True)
+    git = lambda *c: subprocess.run(["git", *c], cwd=os.path.dirname(RESULTS), capture_output=True, text=True).stdout.strip()
+    meta = {"when": time.strftime("%Y-%m-%d %H:%M"), "model": llm.MODEL, "judge_model": llm.JUDGE_MODEL,
+            "no_cache": a.no_cache, "indexing": indexing, "commit": git("rev-parse", "--short", "HEAD"),
+            "branch": git("rev-parse", "--abbrev-ref", "HEAD"), "dirty": bool(git("status", "--porcelain", "--untracked-files=no"))}
+    gi = os.path.join(RESULTS, "post/graph_index_v3.json" if "graph_v3" in a.systems else
+                      "graph_index_v2.json" if "graph_v2" in a.systems else "graph_index.json")
     if os.path.exists(gi):
         meta["graph_indexing"] = json.load(open(gi))
     summary = summarize(rows)
     tag = ("_" + a.tag if a.tag else "") + ("_nocache" if a.no_cache else "")
-    with open(os.path.join(RESULTS, f"answers{tag}.jsonl"), "w", encoding="utf-8") as f:
+    with open(os.path.join(out_dir, f"answers{tag}.jsonl"), "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    json.dump({"meta": meta, "summary": summary}, open(os.path.join(RESULTS, f"summary{tag}.json"), "w"), indent=1)
+    json.dump({"meta": meta, "summary": summary}, open(os.path.join(out_dir, f"summary{tag}.json"), "w"), indent=1)
     md = to_markdown(summary, meta)
     md += f"\nIndexing: text index (BM25 + embeddings) {indexing['text_index_s']}s over {indexing['passages']} passages, $0.\n"
     if "graph_indexing" in meta:
         gm = meta["graph_indexing"]
         md += f"Graph index (SelfGraph -> HydraDB): {gm.get('seconds')}s, {gm.get('observations')} observations, LLM tokens {gm.get('llm_tokens', 0)}, $0.\n"
-    open(os.path.join(RESULTS, f"summary{tag}.md"), "w", encoding="utf-8").write(md)
+    open(os.path.join(out_dir, f"summary{tag}.md"), "w", encoding="utf-8").write(md)
     print(md)
 
 
