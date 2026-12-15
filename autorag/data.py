@@ -1,0 +1,85 @@
+"""Load the ECT-QA corpus and questions for the selected companies.
+
+Question selection uses the dataset's evidence metadata only to decide which
+questions are in scope (answerable from the selected companies alone). Gold
+answers and evidence text are never used for indexing or retrieval.
+"""
+import glob
+import json
+import os
+import random
+import re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RAW = os.path.join(ROOT, "data", "raw")
+
+# First 2 companies alphabetically by ticker (scope cut from 4 to 2 for time).
+COMPANIES = {"ADSK_US": "ADSK US", "AON": "AON"}  # file ticker -> evidence stock_code
+N_TUNE = 10
+SEED = 13
+
+
+def load_transcripts():
+    docs = []
+    for path in sorted(glob.glob(os.path.join(RAW, "corpus", "*.json"))):
+        d = json.load(open(path, encoding="utf-8"))
+        docs.append({
+            "doc_id": os.path.basename(path)[:-5],
+            "company": d["company_name"],
+            "ticker": d["stock_code"].replace(" ", "_"),
+            "year": int(d["year"]),
+            "quarter": d["quarter"].lower(),
+            "text": d["cleaned_content"] or d["raw_content"],
+        })
+    return docs
+
+
+def chunk(doc, max_words=120):
+    """Split a transcript into passages on paragraph boundaries, ~max_words each."""
+    paras = []
+    for p in re.split(r"\n+", doc["text"]):
+        p = p.strip()
+        if not p:
+            continue
+        if len(p.split()) <= max_words:
+            paras.append(p)
+        else:  # long paragraph: split into sentences
+            paras += [s for s in re.split(r"(?<=[.!?])\s+", p) if s]
+    out, buf = [], []
+    for p in paras:
+        buf.append(p)
+        if sum(len(b.split()) for b in buf) >= max_words:
+            out.append(" ".join(buf))
+            buf = []
+    if buf:
+        out.append(" ".join(buf))
+    return [{
+        "pid": f"{doc['doc_id']}#{i}",
+        "doc_id": doc["doc_id"],
+        "company": doc["company"],
+        "ticker": doc["ticker"],
+        "year": doc["year"],
+        "quarter": doc["quarter"],
+        "period": f"{doc['year']}-{doc['quarter']}",
+        "text": t,
+    } for i, t in enumerate(out)]
+
+
+def load_passages():
+    return [p for d in load_transcripts() for p in chunk(d)]
+
+
+def load_questions():
+    qs = []
+    for name in ("local_questions_old", "local_questions_new"):
+        qs += json.load(open(os.path.join(RAW, "questions", name + ".json"), encoding="utf-8"))
+    codes = set(COMPANIES.values())
+    sel = [q for q in qs if q["evidence_list"] and {e["stock_code"] for e in q["evidence_list"]} <= codes]
+    for i, q in enumerate(sel):
+        q["qid"] = f"q{i:03d}"
+    ids = [q["qid"] for q in sel]
+    random.Random(SEED).shuffle(ids)
+    tune = set(ids[:N_TUNE])
+    for q in sel:
+        q["split"] = "tune" if q["qid"] in tune else "test"
+    return sel
