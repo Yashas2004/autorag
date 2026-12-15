@@ -1,0 +1,110 @@
+{
+ "meta": {
+  "when": "2026-12-15 13:01",
+  "model": "llama3",
+  "no_cache": false,
+  "indexing": {
+   "text_index_s": 53.5,
+   "passages": 2398
+  },
+  "graph_indexing": {
+   "seconds": 65.1,
+   "observations": 3021,
+   "llm_tokens": 0,
+   "cost_usd": 0.0,
+   "runs": [
+    {
+     "tickers": [
+      "ADSK_US",
+      "AON",
+      "BIDU_US",
+      "CINF",
+      "CROX",
+      "DXC"
+     ],
+     "seconds": 65.1,
+     "transcripts": 120,
+     "observations": 3021
+    }
+   ]
+  }
+ },
+ "summary": {
+  "baseline": {
+   "tune/all": {
+    "n": 10,
+    "accuracy": 0.55,
+    "num_recall": 0.75,
+    "latency_s": 10.04,
+    "prompt_tokens": 2535,
+    "completion_tokens": 125,
+    "cost_usd": 0.0
+   },
+   "tune/multi-time query": {
+    "n": 4,
+    "accuracy": 0.5,
+    "num_recall": 0.667,
+    "latency_s": 13.18,
+    "prompt_tokens": 2730,
+    "completion_tokens": 143,
+    "cost_usd": 0.0
+   },
+   "tune/relative-time query": {
+    "n": 1,
+    "accuracy": 0.0,
+    "num_recall": 0.667,
+    "latency_s": 10.74,
+    "prompt_tokens": 2442,
+    "completion_tokens": 160,
+    "cost_usd": 0.0
+   },
+   "tune/single-time query|multi-keywords": {
+    "n": 5,
+    "accuracy": 0.7,
+    "num_recall": 0.817,
+    "latency_s": 7.38,
+    "prompt_tokens": 2397,
+    "completion_tokens": 103,
+    "cost_usd": 0.0
+   }
+  },
+  "graph_v2": {
+   "tune/all": {
+    "n": 10,
+    "accuracy": 0.7,
+    "num_recall": 0.685,
+    "latency_s": 10.85,
+    "prompt_tokens": 2541,
+    "completion_tokens": 120,
+    "cost_usd": 0.0
+   },
+   "tune/multi-time query": {
+    "n": 4,
+    "accuracy": 0.75,
+    "num_recall": 0.667,
+    "latency_s": 11.64,
+    "prompt_tokens": 2749,
+    "completion_tokens": 118,
+    "cost_usd": 0.0
+   },
+   "tune/relative-time query": {
+    "n": 1,
+    "accuracy": 0.5,
+    "num_recall": 0.667,
+    "latency_s": 8.13,
+    "prompt_tokens": 2438,
+    "completion_tokens": 111,
+    "cost_usd": 0.0
+   },
+   "tune/single-time query|multi-keywords": {
+    "n": 5,
+    "accuracy": 0.7,
+    "num_recall": 0.7,
+    "latency_s": 10.76,
+    "prompt_tokens": 2395,
+    "completion_tokens": 123,
+    "cost_usd": 0.0
+   }
+  }
+ }
+}

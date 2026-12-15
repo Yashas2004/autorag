@@ -5,7 +5,7 @@ else
 PY := .venv/bin/python
 endif
 
-.PHONY: setup data hydradb index eval eval-nocache ablation ask smoke
+.PHONY: setup data hydradb index index-v2 eval eval-v2 eval-nocache ablation ask smoke
 
 setup:
 	python -m venv .venv
@@ -32,6 +32,16 @@ eval:
 
 eval-nocache:
 	$(PY) -m autorag.evaluate --no-cache
+
+# v2 (graph-derived vocabulary + baseline text fallback), 6 companies. Reruns every v2 number.
+eval-v2:
+	$(PY) -m autorag.evaluate --systems baseline,graph_v2 --tag v2
+	$(PY) scripts/bootstrap.py answers_v2.jsonl graph_v2 bootstrap_v2.md
+	$(PY) scripts/export_app_data.py answers_v2.jsonl app_data_v2.json v2
+	$(PY) scripts/update_readme.py
+
+index-v2:
+	$(PY) -m autorag.graphrag_v2 --build
 
 # Ablation (graph scope only, no text ranker or top-up). Last run in the 2-company setting (commit 5672af1).
 ablation:

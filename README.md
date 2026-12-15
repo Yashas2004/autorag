@@ -67,6 +67,91 @@ recorded. `LLM_PROVIDER=openai` switches everything to `gpt-4o-mini` (cost compu
 
 ## Results
 
+There are two versions. **v1 (frozen)** is the original method, evaluated on 4 companies; its numbers are kept
+as they were. **v2** makes two generic changes after seeing v1's results and is evaluated on v1's 72 questions
+(post-hoc) and on a fresh test with 2 new companies.
+
+### v2
+
+Changes from v1, neither using hand-written, company-specific or question-specific terms:
+1. **Metric vocabulary built from the graph.** Open-vocabulary extraction: a metric is the 1–4-word phrase before a
+   reporting verb and a value ("subscription revenue grew 22%"). The only hand-written parts are generic English (the
+   verbs and function words). Each company's vocabulary is read back from its observations in HydraDB, keeping
+   metrics seen at least twice. A question matches a metric when all the metric's words occur in the question.
+2. **Fallback:** if a question matches no metric in its company's graph vocabulary, v2 uses the baseline's text
+   retrieval restricted to the same company and quarters, instead of v1's "all observations" scope.
+
+Everything else (parser, ranker, per-period coverage, top-up, prompt, llama3, context budget) is unchanged.
+v2 was tuned on the 10 tuning questions only (one run, no changes after it), then run once on everything else.
+Indexing uses one SelfGraph source per transcript (facts keep the passage id), which takes about a minute instead of
+19 minutes.
+
+- **a) Post-hoc (seen after v1):** v1's 72 test questions (`v1's 72` rows). v2 was designed after seeing v1 fail on
+  these, so treat this as a post-hoc result, not a clean test.
+- **b) Clean test:** the next 2 companies alphabetically, **CROX (Crocs) and DXC (DXC Technology)**, with all 42 of
+  their questions (`fresh2` rows), added after v2 was frozen.
+
+The baseline is rerun on the same 6-company corpus. BM25 statistics change with the corpus, so its scores differ
+slightly from v1's.
+
+**Bottom line for v2:** on the clean test (CROX and DXC, 42 questions), v2 and the baseline are **tied**: a
+difference of +0.012 judge accuracy, 95% CI [−0.143, +0.155]; num_recall −0.024 [−0.137, +0.089]. On v1's 72
+questions (post-hoc), v2 no longer loses: +0.049 judge [−0.021, +0.125], and num_recall +0.108 [+0.024, +0.202].
+That num_recall interval excludes zero, but it is post-hoc, so it is weak evidence. **No clean evidence that v2 beats
+the baseline.** The fallback removed v1's failure mode; the graph-scoped path helps mostly on the first two
+companies. Tuning check (10 questions): v2 0.70 vs baseline 0.55.
+
+<!-- summary_v2:start -->
+#### Run (2026-12-15 13:25, model `llama3`, cache on)
+
+Accuracy = mean LLM-judge score (CORRECT=1, PARTIAL=0.5). num_recall = share of gold numbers in the answer.
+Latency = retrieval + answer generation per question (seconds, uncached timing). Cost per question in summary.json (local model = $0).
+
+| split / type | baseline acc | baseline num_recall | baseline latency s | baseline prompt tok | graph_v2 acc | graph_v2 num_recall | graph_v2 latency s | graph_v2 prompt tok | n |
+|---|---|---|---|---|---|---|---|---|---|
+| test/all | 0.689 | 0.591 | 9.47 | 2726 | 0.724 | 0.642 | 9.71 | 2745 | 114 |
+| test/all, added2 companies | 0.736 | 0.647 | 9.56 | 2747 | 0.764 | 0.732 | 10.18 | 2748 | 53 |
+| test/all, first2 companies | 0.789 | 0.674 | 9.09 | 2733 | 0.895 | 0.845 | 9.13 | 2745 | 19 |
+| test/all, fresh2 companies | 0.583 | 0.507 | 9.52 | 2696 | 0.595 | 0.484 | 9.38 | 2741 | 42 |
+| test/all, v1's 72 (first2+added2) | 0.75 | 0.654 | 9.44 | 2743 | 0.799 | 0.762 | 9.9 | 2747 | 72 |
+| test/multi-time query | 0.713 | 0.569 | 9.08 | 2767 | 0.8 | 0.704 | 9.69 | 2779 | 40 |
+| test/relative-time query | 0.658 | 0.514 | 9.59 | 2737 | 0.684 | 0.592 | 9.47 | 2769 | 38 |
+| test/single-time query / multi-companies | 1.0 | 1.0 | 7.88 | 2573 | 0.5 | 0.5 | 6.61 | 2573 | 1 |
+| test/single-time query / multi-keywords | 0.686 | 0.628 | 9.83 | 2670 | 0.686 | 0.637 | 10.08 | 2685 | 35 |
+| tune/all | 0.55 | 0.75 | 10.06 | 2535 | 0.7 | 0.685 | 10.92 | 2541 | 10 |
+| tune/multi-time query | 0.5 | 0.667 | 13.23 | 2730 | 0.75 | 0.667 | 11.79 | 2749 | 4 |
+| tune/relative-time query | 0.0 | 0.667 | 10.79 | 2442 | 0.5 | 0.667 | 8.12 | 2438 | 1 |
+| tune/single-time query / multi-keywords | 0.7 | 0.817 | 7.38 | 2397 | 0.7 | 0.7 | 10.79 | 2395 | 5 |
+
+Indexing: text index (BM25 + embeddings) 13.4s over 2398 passages, $0.
+Graph index (SelfGraph -> HydraDB): 65.1s, 3021 observations, LLM tokens 0, $0.
+
+<!-- summary_v2:end -->
+
+<!-- bootstrap_v2:start -->
+#### Paired bootstrap (graph_v2 - baseline), 10,000 resamples, seed 0
+
+| split | metric | n | mean diff | 95% CI |
+|---|---|---|---|---|
+| test | judge | 114 | +0.035 | [-0.039, +0.105] |
+| test | num_recall | 72 | +0.051 | [-0.018, +0.123] |
+| test (v1's 72 companies) | judge | 72 | +0.049 | [-0.021, +0.125] |
+| test (v1's 72 companies) | num_recall | 41 | +0.108 | [+0.024, +0.202] |
+| test (first2 companies) | judge | 19 | +0.105 | [-0.053, +0.263] |
+| test (first2 companies) | num_recall | 11 | +0.171 | [-0.023, +0.408] |
+| test (added2 companies) | judge | 53 | +0.028 | [-0.057, +0.113] |
+| test (added2 companies) | num_recall | 30 | +0.085 | [-0.001, +0.182] |
+| test (fresh2 companies) | judge | 42 | +0.012 | [-0.143, +0.155] |
+| test (fresh2 companies) | num_recall | 31 | -0.024 | [-0.137, +0.089] |
+| tune | judge | 10 | +0.150 | [-0.100, +0.400] |
+| tune | num_recall | 9 | -0.065 | [-0.157, +0.000] |
+
+<!-- bootstrap_v2:end -->
+
+### v1 (frozen)
+
+Saved from commit `6fd1228` (`results/v1/`). To reproduce: `git checkout 6fd1228` then `make eval`.
+
 Generated by `make eval` and copied here by `scripts/update_readme.py`. Systems:
 **baseline** = vector RAG (text only); **graph** = our system (graph scope, ranked by the cross-encoder, best passage
 per period first, unused budget topped up by text search in the same company and period scope);

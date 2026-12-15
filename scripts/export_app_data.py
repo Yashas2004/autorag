@@ -13,7 +13,7 @@ from autorag.data import ROOT, load_passages
 EXCERPT = 400
 
 
-def main(answers="answers.jsonl"):
+def main(answers="answers.jsonl", out="app_data.json", label=""):
     res = os.path.join(ROOT, "results")
     texts = {p["pid"]: p for p in load_passages()}
     rows = [json.loads(l) for l in open(os.path.join(res, answers), encoding="utf-8")]
@@ -28,9 +28,10 @@ def main(answers="answers.jsonl"):
             "sources": [{"pid": pid, "period": texts[pid]["period"], "company": texts[pid]["company"],
                          "excerpt": texts[pid]["text"][:EXCERPT]} for pid in r["sources"] if pid in texts],
         }
-    out = {"meta": summary["meta"], "summary": summary["summary"], "questions": sorted(qs.values(), key=lambda q: q["qid"])}
-    json.dump(out, open(os.path.join(res, "app_data.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(f"wrote results/app_data.json with {len(qs)} questions")
+    data = {"meta": {**summary["meta"], "label": label}, "summary": summary["summary"],
+            "questions": sorted(qs.values(), key=lambda q: q["qid"])}
+    json.dump(data, open(os.path.join(res, out), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"wrote results/{out} with {len(qs)} questions")
 
 
 if __name__ == "__main__":

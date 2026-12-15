@@ -4,10 +4,14 @@ import os
 
 import streamlit as st
 
-DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results", "app_data.json")
+RES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results")
+RUNS = {"v2 (6 companies)": os.path.join(RES, "app_data_v2.json"),
+        "v1 (frozen, 4 companies)": os.path.join(RES, "v1", "app_data.json")}
+RUNS = {k: v for k, v in RUNS.items() if os.path.exists(v)}
 
 st.set_page_config(page_title="autoRAG: graph vs vector RAG on earnings calls", layout="wide")
-d = json.load(open(DATA, encoding="utf-8"))
+run = st.sidebar.radio("Saved run", list(RUNS))
+d = json.load(open(RUNS[run], encoding="utf-8"))
 meta = d["meta"]
 
 st.title("autoRAG: earnings-call QA, graph RAG vs vector RAG")
@@ -36,7 +40,8 @@ qs = d["questions"]
 c1, c2 = st.columns([1, 3])
 split = c1.radio("Split", ["test", "tune", "all"], horizontal=True)
 qs = [q for q in qs if split == "all" or q["split"] == split]
-labels = [f"{q['qid']} [{q['question_type']}{', added company' if q.get('batch') == 'added2' else ''}] {q['question']}" for q in qs]
+BATCH = {"added2": ", BIDU/CINF", "fresh2": ", CROX/DXC fresh test"}
+labels = [f"{q['qid']} [{q['question_type']}{BATCH.get(q.get('batch'), '')}] {q['question']}" for q in qs]
 q = qs[c2.selectbox("Question", range(len(qs)), format_func=lambda i: labels[i])]
 
 st.markdown(f"**Question:** {q['question']}")

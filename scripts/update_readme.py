@@ -4,8 +4,9 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 readme = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
-for name in ("summary", "bootstrap"):
-    path = os.path.join(ROOT, "results", f"{name}.md")
+for name, rel in (("summary", "v1/summary.md"), ("bootstrap", "v1/bootstrap.md"),
+                  ("summary_v2", "summary_v2.md"), ("bootstrap_v2", "bootstrap_v2.md")):
+    path = os.path.join(ROOT, "results", rel)
     if not os.path.exists(path):
         continue
     body = open(path, encoding="utf-8").read().replace("# Results", "#### Run")

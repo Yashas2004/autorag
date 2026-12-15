@@ -1,0 +1,21 @@
+{
+ "seconds": 65.1,
+ "observations": 3021,
+ "llm_tokens": 0,
+ "cost_usd": 0.0,
+ "runs": [
+  {
+   "tickers": [
+    "ADSK_US",
+    "AON",
+    "BIDU_US",
+    "CINF",
+    "CROX",
+    "DXC"
+   ],
+   "seconds": 65.1,
+   "transcripts": 120,
+   "observations": 3021
+  }
+ ]
+}
