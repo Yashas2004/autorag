@@ -5,7 +5,7 @@ else
 PY := .venv/bin/python
 endif
 
-.PHONY: setup data hydradb index eval eval-nocache eval-tune ablation ask smoke
+.PHONY: setup data hydradb index eval eval-nocache eval-tune ask smoke
 
 setup:
 	python -m venv .venv
@@ -23,14 +23,16 @@ smoke:
 index:
 	$(PY) -m autorag.graphrag --build
 
+# Reruns every reported number: answers, scores, latency, tokens, bootstrap CI, viewer data, README tables.
 eval:
 	$(PY) -m autorag.evaluate
+	$(PY) scripts/bootstrap.py
+	$(PY) scripts/export_app_data.py
+	$(PY) scripts/update_readme.py
 
 eval-nocache:
 	$(PY) -m autorag.evaluate --no-cache
 
-ablation:
-	$(PY) -m autorag.evaluate --systems graph_only,text_only,graph
 
 ask:
 	$(PY) -m autorag.ask "$(Q)"

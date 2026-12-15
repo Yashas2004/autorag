@@ -103,7 +103,7 @@ def to_markdown(summary, meta):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--systems", default="baseline,graph")
+    ap.add_argument("--systems", default="baseline,graph,graph_only")
     ap.add_argument("--no-cache", action="store_true")
     ap.add_argument("--split", default="all", choices=["all", "tune", "test"])
     a = ap.parse_args()
