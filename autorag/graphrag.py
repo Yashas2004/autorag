@@ -210,6 +210,12 @@ class GraphRetriever:
         chosen.sort(key=lambda i: (ix.passages[i]["period"], i))
         trace["graph_paths"] = [scope[ix.passages[i]["pid"]][0] for i in chosen]
         trace["scope_passages"] = len(idx)
+        if self.mode == "graph" and len(chosen) < CONTEXT_PASSAGES:
+            # Top up the unused budget with text-ranked passages from the same company/period scope.
+            allowed = ix.filter_idx(companies, periods) - set(chosen)
+            extra = [i for i, _ in ix.rerank(question, ix.candidates(question, allowed))][:CONTEXT_PASSAGES - len(chosen)]
+            trace["text_topup"] = [ix.passages[i]["pid"] for i in extra]
+            chosen += extra
         return [ix.passages[i] for i in chosen], trace
 
 

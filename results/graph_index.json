@@ -1,0 +1,8 @@
+{
+ "seconds": 559.8,
+ "passages": 827,
+ "observations": 1281,
+ "llm_tokens": 0,
+ "cost_usd": 0.0,
+ "extractor": "rule-based via SelfGraph insert.text(facts=...)"
+}
